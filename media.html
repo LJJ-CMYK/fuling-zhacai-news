@@ -88,7 +88,7 @@
 
 <header class="header">
     <div class="header-left">
-        <div class="logo"><img src="image/ui/logo.png" alt="标志" onerror="this.style.display='none'"></div>
+        <div class="logo"><img src="image/ui/logo.webp" alt="标志" onerror="this.style.display='none'" loading="eager" decoding="async"></div>
         <div>
             <div class="site-name">一碟小菜 百年风味</div>
             <div class="site-sub">重庆涪陵榨菜融合新闻专题</div>
@@ -116,7 +116,7 @@
     <div class="player">
         <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831437912530&bvid=BV17KU2zvE18&cid=44682381866&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
         <div class="v-fallback" id="vfb">
-            <div class="frame" style="background-image:url('image/gallery/二渡村2-封面.jpg')"></div>
+            <div class="frame" style="background-image:url('image/gallery/二渡村2-封面.webp')"></div>
             <div class="v-cap">《二渡村 · 世界榨菜之乡》—— 云雾田园里的榨菜原产地。</div>
         </div>
     </div>
@@ -125,28 +125,28 @@
     <div class="player">
         <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831454689429&bvid=BV1L3U2zwEYE&cid=44682382233&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
         <div class="v-fallback">
-            <div class="frame" style="background-image:url('image/gallery/记忆博物馆-封面.jpg')"></div>
+            <div class="frame" style="background-image:url('image/gallery/记忆博物馆-封面.webp')"></div>
             <div class="v-cap sub">《记忆博物馆 · 百年老坛的记忆》—— 老坛木桌与长凳之间，凝成盘中一口鲜脆。</div>
         </div>
     </div>
     <div class="player">
         <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831437913984&bvid=BV17KU2zvEBN&cid=44682379969&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
         <div class="v-fallback">
-            <div class="frame" style="background-image:url('image/gallery/白鹤梁·翻译器对话-封面.jpg')"></div>
+            <div class="frame" style="background-image:url('image/gallery/白鹤梁·翻译器对话-封面.webp')"></div>
             <div class="v-cap sub">《白鹤梁 · 隔着翻译器的对话》—— 翻译器两端，聊起家宴上熟悉的那口榨菜。</div>
         </div>
     </div>
     <div class="player">
         <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831454688693&bvid=BV1L3U2zwEdd&cid=44682382259&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
         <div class="v-fallback">
-            <div class="frame" style="background-image:url('image/gallery/榨菜博物馆-封面.jpg')"></div>
+            <div class="frame" style="background-image:url('image/gallery/榨菜博物馆-封面.webp')"></div>
             <div class="v-cap sub">《榨菜博物馆 · 风物记忆》—— 浮雕墙之间，记下榨菜之乡的来路与一口鲜脆。</div>
         </div>
     </div>
     <div class="player">
         <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831454691123&bvid=BV1L3U2zwEhY&cid=44682381618&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
         <div class="v-fallback">
-            <div class="frame" style="background-image:url('image/gallery/白鹤梁·水下博物馆-封面.jpg')"></div>
+            <div class="frame" style="background-image:url('image/gallery/白鹤梁·水下博物馆-封面.webp')"></div>
             <div class="v-cap sub">《白鹤梁 · 水下博物馆外》—— 博物馆外墙题刻之下，绿叶衬出榨菜之乡的名号。</div>
         </div>
     </div>
@@ -161,7 +161,7 @@
 <div class="lightbox" id="lightbox">
     <button class="lb-btn" onclick="closeLB()">×</button>
     <button class="lb-nav lb-prev" onclick="stepLB(-1)">‹</button>
-    <img id="lb-img" src="" alt="放大图">
+    <img id="lb-img" src="" alt="放大图" loading="lazy" decoding="async">
     <div class="lb-cap" id="lb-cap"></div>
     <button class="lb-nav lb-next" onclick="stepLB(1)">›</button>
 </div>
@@ -181,33 +181,33 @@ function go(url){ window.location.href = url; }
 const GROUPS = [
   {name:'田园产地', sub:'青菜头生长的云雾田垄', items:[
     ['gallery/产地·连片青菜头田垄.jpg','产地·连片青菜头田垄','连片菜垄，铺展到薄雾深处的山脚。'],
-    ['gallery/田间·青菜头近景.jpg','田间·青菜头近景','绿叶舒展，菜头在冬田里悄悄生长。'],
-    ['gallery/田间·菜田小路村舍.jpg','田间·菜田小路村舍','一条田埂小路，串起菜田与村舍。'],
-    ['gallery/田间·芥菜学名标牌.jpg','田间·芥菜学名标牌','坡地菜田里，立着芥菜学名的绿色标牌。'],
-    ['gallery/航拍·世界榨菜之乡菜田.jpg','航拍·世界榨菜之乡菜田','紫绿菜株拼出“世界榨菜之乡”，航拍共享农场。'],
+    ['gallery/田间·青菜头近景.webp','田间·青菜头近景','绿叶舒展，菜头在冬田里悄悄生长。'],
+    ['gallery/田间·菜田小路村舍.webp','田间·菜田小路村舍','一条田埂小路，串起菜田与村舍。'],
+    ['gallery/田间·芥菜学名标牌.webp','田间·芥菜学名标牌','坡地菜田里，立着芥菜学名的绿色标牌。'],
+    ['gallery/航拍·世界榨菜之乡菜田.webp','航拍·世界榨菜之乡菜田','紫绿菜株拼出“世界榨菜之乡”，航拍共享农场。'],
   ]},
   {name:'村社调研', sub:'从村牌、科研到座谈走访', items:[
     ['gallery/村牌·清廉润二渡.jpg','村牌·清廉润二渡','立体村牌“青菜乡·清廉润二渡”，记下移民帮扶项目。'],
     ['gallery/科研·渝东南农科院石碑.jpg','科研·渝东南农科院石碑','石碑立于林间，这里是渝东南农科院。'],
     ['gallery/村播·孵化工作室外墙.jpg','村播·孵化工作室外墙','青砖墙挂着村播孵化工作室与电商直播联盟牌子。'],
-    ['gallery/调研·村社座谈现场.jpg','调研·村社座谈现场','长桌两侧，一场关于产业与村情的座谈调研。'],
+    ['gallery/调研·村社座谈现场.webp','调研·村社座谈现场','长桌两侧，一场关于产业与村情的座谈调研。'],
   ]},
   {name:'记忆作坊', sub:'老坛、铜像与百年手艺', items:[
-    ['gallery/记忆馆·外墙招牌.jpg','记忆馆·外墙招牌','外墙招牌，标出涪陵榨菜历史记忆馆。'],
-    ['gallery/作坊·老坛木桌长凳.jpg','作坊·老坛木桌长凳','老坛木桌长凳，陈列着百年作坊的旧时光。'],
+    ['gallery/记忆馆·外墙招牌.webp','记忆馆·外墙招牌','外墙招牌，标出涪陵榨菜历史记忆馆。'],
+    ['gallery/作坊·老坛木桌长凳.webp','作坊·老坛木桌长凳','老坛木桌长凳，陈列着百年作坊的旧时光。'],
     ['gallery/铜像·穿串风脱水.jpg','铜像·穿串风脱水','铜像还原匠人穿串上架、风脱水的老手艺。'],
-    ['gallery/铜像·木桶整理菜坯.png','铜像·木桶整理菜坯','铜像俯身木桶，翻拌整理一坛坛菜坯。'],
-    ['gallery/铜像·传统压榨作坊.jpg','铜像·传统压榨作坊','铜像合力压杠，再现传统压榨的作坊场面。'],
+    ['gallery/铜像·木桶整理菜坯.webp','铜像·木桶整理菜坯','铜像俯身木桶，翻拌整理一坛坛菜坯。'],
+    ['gallery/铜像·传统压榨作坊.webp','铜像·传统压榨作坊','铜像合力压杠，再现传统压榨的作坊场面。'],
   ]},
   {name:'江岸风物', sub:'薄雾江面与跨江长桥', items:[
-    ['gallery/江上·薄雾货船.jpg','江上·薄雾货船','货船穿行薄雾江面，榨菜顺江走向远方。'],
-    ['gallery/江岸·雾中跨江大桥.jpg','江岸·雾中跨江大桥','长桥卧波，江雾里是涪陵的江岸城郭。'],
+    ['gallery/江上·薄雾货船.webp','江上·薄雾货船','货船穿行薄雾江面，榨菜顺江走向远方。'],
+    ['gallery/江岸·雾中跨江大桥.webp','江岸·雾中跨江大桥','长桥卧波，江雾里是涪陵的江岸城郭。'],
   ]},
   {name:'白鹤梁', sub:'水下博物馆的题刻留痕', items:[
-    ['gallery/白鹤梁·灯光题字.jpg','白鹤梁·灯光题字','黑底灯光衬出“白鹤梁”书法题字。'],
-    ['gallery/白鹤梁·博物馆外墙馆名.jpg','白鹤梁·博物馆外墙馆名','外墙竖排金字，白鹤梁水下博物馆。'],
-    ['gallery/白鹤梁·水下江底题刻.jpg','白鹤梁·水下江底题刻','绿光下，江底题刻静静沉在水下博物馆。'],
-    ['gallery/白鹤梁·石刻浮雕题刻.jpg','白鹤梁·石刻浮雕题刻','石刻浮雕上，刻着“白鹤梁”题刻与江浪纹样。'],
+    ['gallery/白鹤梁·灯光题字.webp','白鹤梁·灯光题字','黑底灯光衬出“白鹤梁”书法题字。'],
+    ['gallery/白鹤梁·博物馆外墙馆名.webp','白鹤梁·博物馆外墙馆名','外墙竖排金字，白鹤梁水下博物馆。'],
+    ['gallery/白鹤梁·水下江底题刻.webp','白鹤梁·水下江底题刻','绿光下，江底题刻静静沉在水下博物馆。'],
+    ['gallery/白鹤梁·石刻浮雕题刻.webp','白鹤梁·石刻浮雕题刻','石刻浮雕上，刻着“白鹤梁”题刻与江浪纹样。'],
   ]},
 ];
 
@@ -220,7 +220,7 @@ document.getElementById('plist').innerHTML = GROUPS.map(g => `
     <div class="tl-grid${g.items.length===4?' g-4':(g.items.length===2?' g-2':'')}">
       ${g.items.map(p => `
         <div class="tl-card" onclick="openLB(${p._idx})">
-          <div class="tc-img"><img src="image/${p[0]}" alt="${p[1]}" onerror="this.style.opacity=.2"></div>
+          <div class="tc-img"><img src="image/${p[0]}" alt="${p[1]}" onerror="this.style.opacity=.2" loading="lazy" decoding="async"></div>
           <div class="tc-body">
             <div class="tc-title">${p[1]}</div>
             <div class="tc-text">${p[2]}</div>

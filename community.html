@@ -84,7 +84,7 @@
 /* 青菜头（CSS 写实造型） */
 .veg{
     width:58px;height:58px;border-radius:50%;
-    background-image:url('image/game/veg-fresh.png');background-size:120%;background-position:center;
+    background-image:url('image/game/veg-fresh.webp');background-size:120%;background-position:center;
     box-shadow:inset -4px -6px 10px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.25);
     display:flex;align-items:center;justify-content:center;position:relative;
     cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
@@ -92,7 +92,7 @@
 }
 .veg::before{content:'';position:absolute;inset:0;border-radius:50%;background:transparent;}
 .veg:active{cursor:grabbing;}
-.veg.bad{background-image:url('image/game/veg-wilt.png');filter:brightness(.92) saturate(.8);}
+.veg.bad{background-image:url('image/game/veg-wilt.webp');filter:brightness(.92) saturate(.8);}
 .veg.picked{cursor:default;filter:brightness(1.12) saturate(1.05) hue-rotate(8deg);}
 .veg.wilt{filter:grayscale(.35) sepia(.22) brightness(1.06) saturate(.72);}
 .veg.shake{animation:shake .4s;}
@@ -287,7 +287,7 @@
 
 <header class="header">
     <div class="header-left">
-        <div class="logo"><img src="image/ui/logo.png" alt="标志" onerror="this.style.display='none'"></div>
+        <div class="logo"><img src="image/ui/logo.webp" alt="标志" onerror="this.style.display='none'" loading="eager" decoding="async"></div>
         <div>
             <div class="site-name">一碟小菜 百年风味</div>
             <div class="site-sub">重庆涪陵榨菜融合新闻专题</div>
@@ -334,7 +334,7 @@
                     <div class="play-box">
                         <span class="stage-badge" id="stageBadge"></span>
                         <span class="stage-done-mark" id="stageDone">✓</span>
-                        <img class="bg" id="stageImg" alt="工序场景" onerror="this.style.opacity='0'">
+                        <img class="bg" id="stageImg" alt="工序场景" onerror="this.style.opacity='0'" loading="lazy" decoding="async">
                         <div class="play-layer" id="playBox"></div>
                     </div>
                     <div class="stage-info">
@@ -352,7 +352,7 @@
 
             <!-- 通关结算 -->
             <div class="lab-result" id="resultArea">
-                <img id="resultImg" src="image/game/07-成品榨菜.png" alt="成品榨菜" onerror="this.style.display='none'">
+                <img id="resultImg" src="image/game/07-成品榨菜.webp" alt="成品榨菜" onerror="this.style.display='none'" loading="lazy" decoding="async">
                 <div class="result-grade" id="resultGrade"></div>
                 <div class="result-stars" id="resultStars"></div>
                 <div class="result-meta" id="resultMeta"></div>
@@ -431,7 +431,7 @@
                     <label>配图（可选，仅存本机）</label>
                     <div class="img-pick" onclick="document.getElementById('fImg').click()">点击选择一张图片</div>
                     <input id="fImg" type="file" accept="image/*" style="display:none" onchange="previewImg(event)">
-                    <div class="img-preview" id="imgPreview"><img id="imgPreviewImg" alt="配图预览"></div>
+                    <div class="img-preview" id="imgPreview"><img id="imgPreviewImg" alt="配图预览" loading="lazy" decoding="async"></div>
                 </div>
                 <button type="submit" class="btn-primary" style="width:100%;">发布吃法</button>
             </form>
@@ -500,12 +500,12 @@ function attachDrag(el, zones, onDrop, onMiss){
 
 /* 工序场景配图（写实纪实摄影） */
 const GAME_IMG = {
-    s1:'image/game/01-选料剥皮.png',
-    s2:'image/game/02-穿串上架.png',
-    s3:'image/game/03-风脱水.png',
-    s4:'image/game/04-三腌入坛.png',
-    s5:'image/game/05-三榨去卤.png',
-    s6:'image/game/06-装坛封泥.png'
+    s1:'image/game/01-选料剥皮.webp',
+    s2:'image/game/02-穿串上架.webp',
+    s3:'image/game/03-风脱水.webp',
+    s4:'image/game/04-三腌入坛.webp',
+    s5:'image/game/05-三榨去卤.webp',
+    s6:'image/game/06-装坛封泥.webp'
 };
 
 const STAGES = [
@@ -864,14 +864,14 @@ function restartGame(){
 
 /* ===================== 二、创新吃法分享墙 ===================== */
 const SEED_RECIPES = [
-    { id:'seed1', author:'采编·小渔', tag:'炒饭', title:'榨菜蛋炒饭', desc:'隔夜米饭炒到粒粒分明，碎榨菜与蛋花同锅翻匀，一勺咸香兜底，配什么菜都多余。', img:'image/community-food/01-榨菜蛋炒饭.png', likes:126 },
-    { id:'seed2', author:'食客·阿秋', tag:'汤羹', title:'榨菜肉丝汤', desc:'肉丝滑散，下豆腐与榨菜丝同煮，出锅撒一把葱花。热汤一口下去，鲜得抿嘴。', img:'image/community-food/02-榨菜肉丝汤.png', likes:98 },
-    { id:'seed3', author:'厨房新手', tag:'拌面', title:'榨菜拌凉面', desc:'面过凉水，拌入榨菜末、花生酱与黄瓜丝，夏天最省事的一碗爽口，凉丝丝开胃。', img:'image/community-food/03-榨菜拌凉面.png', likes:87 },
-    { id:'seed4', author:'江边人家', tag:'下酒', title:'榨菜蒸鱼头', desc:'鱼头铺一层榨菜丝上锅蒸，咸鲜压腥，蒸出的汁水拌进米饭，格外香。', img:'image/community-food/04-榨菜蒸鱼头.png', likes:104 },
-    { id:'seed5', author:'粥铺老板', tag:'佐餐', title:'榨菜白粥', desc:'熬得稠糯的白粥，就一撮切细的榨菜，清淡里见鲜，最是落胃暖胃。', img:'image/community-food/05-榨菜白粥.png', likes:76 },
-    { id:'seed6', author:'咖啡试饮员', tag:'创意搭配', title:'榨菜咖啡', desc:'咸脆榨菜搭一口黑咖，咸鲜与微苦相撞，猎奇但意外上头，值得一试。', img:'image/community-food/06-榨菜咖啡.png', likes:63 },
-    { id:'seed7', author:'追剧党', tag:'零食', title:'榨菜拌魔芋爽', desc:'两种脆感叠在一起，淋一点辣油，追剧时一包接一包，停不下来。', img:'image/community-food/07-榨菜拌魔芋爽.png', likes:88 },
-    { id:'seed8', author:'灶上老师傅', tag:'佐料', title:'榨菜鱼调料', desc:'鱼块煎香，下榨菜与豆瓣焖煮，是家常烧鱼提味的小秘诀，肉嫩汤浓。', img:'image/community-food/08-榨菜鱼调料.png', likes:71 }
+    { id:'seed1', author:'采编·小渔', tag:'炒饭', title:'榨菜蛋炒饭', desc:'隔夜米饭炒到粒粒分明，碎榨菜与蛋花同锅翻匀，一勺咸香兜底，配什么菜都多余。', img:'image/community-food/01-榨菜蛋炒饭.webp', likes:126 },
+    { id:'seed2', author:'食客·阿秋', tag:'汤羹', title:'榨菜肉丝汤', desc:'肉丝滑散，下豆腐与榨菜丝同煮，出锅撒一把葱花。热汤一口下去，鲜得抿嘴。', img:'image/community-food/02-榨菜肉丝汤.webp', likes:98 },
+    { id:'seed3', author:'厨房新手', tag:'拌面', title:'榨菜拌凉面', desc:'面过凉水，拌入榨菜末、花生酱与黄瓜丝，夏天最省事的一碗爽口，凉丝丝开胃。', img:'image/community-food/03-榨菜拌凉面.webp', likes:87 },
+    { id:'seed4', author:'江边人家', tag:'下酒', title:'榨菜蒸鱼头', desc:'鱼头铺一层榨菜丝上锅蒸，咸鲜压腥，蒸出的汁水拌进米饭，格外香。', img:'image/community-food/04-榨菜蒸鱼头.webp', likes:104 },
+    { id:'seed5', author:'粥铺老板', tag:'佐餐', title:'榨菜白粥', desc:'熬得稠糯的白粥，就一撮切细的榨菜，清淡里见鲜，最是落胃暖胃。', img:'image/community-food/05-榨菜白粥.webp', likes:76 },
+    { id:'seed6', author:'咖啡试饮员', tag:'创意搭配', title:'榨菜咖啡', desc:'咸脆榨菜搭一口黑咖，咸鲜与微苦相撞，猎奇但意外上头，值得一试。', img:'image/community-food/06-榨菜咖啡.webp', likes:63 },
+    { id:'seed7', author:'追剧党', tag:'零食', title:'榨菜拌魔芋爽', desc:'两种脆感叠在一起，淋一点辣油，追剧时一包接一包，停不下来。', img:'image/community-food/07-榨菜拌魔芋爽.webp', likes:88 },
+    { id:'seed8', author:'灶上老师傅', tag:'佐料', title:'榨菜鱼调料', desc:'鱼块煎香，下榨菜与豆瓣焖煮，是家常烧鱼提味的小秘诀，肉嫩汤浓。', img:'image/community-food/08-榨菜鱼调料.webp', likes:71 }
 ];
 
 const LS_KEY = 'zc_recipes_v2';

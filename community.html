@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>众谈 · 一碟小菜，百年风味——重庆涪陵榨菜的守正创新之路</title>
+<link rel="stylesheet" href="assets/common.css?v=20261223h">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+    /* ===== 互动专区容器 ===== */
+    .interactive-wrap{
+        max-width:1180px;margin:0 auto 40px;padding:0 16px;
+        display:flex;flex-direction:column;gap:26px;
+    }
+    .panel{
+        background:rgba(247,242,231,.97);border-radius:18px;overflow:hidden;
+        box-shadow:0 14px 40px rgba(0,0,0,.4);border-top:4px solid var(--gold);
+    }
+    .panel-head{padding:26px 30px 0;}
+    .panel-kicker{
+        display:inline-block;font-family:var(--font-title);font-size:13px;letter-spacing:5px;
+        color:var(--clay);margin-bottom:8px;
+    }
+    .panel-title{
+        font-family:var(--font-title);font-size:clamp(22px,3vw,28px);color:var(--primary);
+        letter-spacing:2px;margin:0 0 8px;
+    }
+    .panel-desc{font-size:15px;color:var(--grey);line-height:1.9;margin:0;max-width:760px;}
+
+    /* ===== 工艺体验馆（游戏） ===== */
+.lab-body{padding:22px 30px 30px;}
+.lab-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.lab-status{display:flex;gap:18px;font-family:var(--font-title);font-size:14px;color:var(--grey);}
+.lab-status b{color:var(--primary);font-size:15px;}
+.lab-progress{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.step-dot{
+    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-title);font-size:14px;background:#e7ddc9;color:var(--grey);
+    transition:.3s;flex-shrink:0;
+}
+.step-dot.passed{background:var(--primary-light);color:#fff;}
+.step-dot.current{background:var(--gold);color:#3a2a06;box-shadow:0 0 0 5px rgba(200,146,42,.2);}
+.step-line{flex:1;min-width:24px;height:2px;background:#e7ddc9;}
+.step-line.passed{background:var(--primary-light);}
+.lab-stage{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:stretch;}
+.play-box{
+    position:relative;border-radius:16px;overflow:hidden;background:#ece2cd;min-height:330px;
+    display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.play-box img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;}
+.play-box::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,77,56,.30),rgba(31,77,56,.10) 42%,rgba(62,42,22,.34));pointer-events:none;}
+.play-layer{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.stage-badge{
+    position:absolute;top:14px;left:14px;z-index:3;background:rgba(31,77,56,.92);color:#fff;
+    font-family:var(--font-title);font-size:13px;letter-spacing:1px;padding:6px 12px;border-radius:20px;
+}
+.stage-done-mark{
+    position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;border-radius:50%;
+    background:var(--gold);color:#3a2a06;display:none;align-items:center;justify-content:center;
+    font-size:18px;font-weight:bold;
+}
+.stage-info{display:flex;flex-direction:column;justify-content:center;gap:14px;}
+.stage-name{font-family:var(--font-title);font-size:22px;color:var(--primary);letter-spacing:1px;margin:0;}
+.stage-text{font-size:15px;line-height:1.95;color:#4a4a42;margin:0;}
+.stage-tip{font-size:13px;color:var(--clay);background:#f2ebdc;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;line-height:1.8;}
+.lab-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}
+.btn-primary{
+    border:none;cursor:pointer;background:var(--primary);color:#fff;font-family:var(--font-title);
+    font-size:16px;letter-spacing:2px;padding:12px 26px;border-radius:10px;transition:.25s;
+}
+.btn-primary:hover{background:var(--gold);color:#3a2a06;transform:translateY(-2px);}
+.btn-ghost{
+    border:1px solid var(--primary);cursor:pointer;background:transparent;color:var(--primary);
+    font-family:var(--font-title);font-size:15px;letter-spacing:1px;padding:11px 22px;border-radius:10px;transition:.25s;
+}
+.btn-ghost:hover{background:var(--primary);color:#fff;}
+
+/* 关卡进度条 */
+.meter-row{display:flex;align-items:center;gap:10px;width:100%;}
+.meter-label{font-size:13px;color:var(--grey);min-width:70px;font-family:var(--font-title);}
+.meter{flex:1;height:10px;border-radius:6px;background:#ddd0b4;overflow:hidden;}
+.meter-fill{height:100%;background:linear-gradient(90deg,var(--primary-light),var(--gold));width:0%;transition:width .25s;}
+
+/* 青菜头（CSS 写实造型） */
+.veg{
+    width:58px;height:58px;border-radius:50%;
+    background-image:url('image/game/veg-fresh.png');background-size:120%;background-position:center;
+    box-shadow:inset -4px -6px 10px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.25);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+    transition:transform .2s, filter .4s, background .3s, opacity .3s;
+}
+.veg::before{content:'';position:absolute;inset:0;border-radius:50%;background:transparent;}
+.veg:active{cursor:grabbing;}
+.veg.bad{background-image:url('image/game/veg-wilt.png');filter:brightness(.92) saturate(.8);}
+.veg.picked{cursor:default;filter:brightness(1.12) saturate(1.05) hue-rotate(8deg);}
+.veg.wilt{filter:grayscale(.35) sepia(.22) brightness(1.06) saturate(.72);}
+.veg.shake{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* 选料板 */
+.stage-row{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;}
+.pick-board{background:rgba(255,255,255,.35);border:1px dashed #b8a678;border-radius:12px;padding:12px 14px;min-width:150px;}
+.pick-label{font-family:var(--font-title);font-size:13px;color:var(--clay);margin-bottom:8px;letter-spacing:1px;}
+
+/* 竹串 / 晾晒架 */
+.skewer{position:relative;width:100%;max-width:300px;height:14px;border-radius:7px;background:linear-gradient(180deg,#c9a35f,#9c7434);box-shadow:0 3px 8px rgba(0,0,0,.3);}
+.skewer .ring{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border:2px dashed #6b4a22;border-radius:50%;background:rgba(255,251,238,.55);}
+.skewer .ring .veg{width:40px;height:40px;margin-top:22px;}
+.rack{position:relative;width:100%;max-width:300px;padding-top:6px;}
+.rack-beam{height:12px;border-radius:6px;background:linear-gradient(180deg,#8a6234,#6b4a22);}
+.rack-hook{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:2px;height:26px;background:#6b4a22;}
+.rack-hook::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:10px;height:10px;border:2px solid #6b4a22;border-top:none;border-radius:0 0 8px 8px;}
+.mini-skewer{position:relative;display:flex;gap:12px;align-items:center;padding:0 10px;height:14px;border-radius:7px;background:linear-gradient(180deg,#c9a35f,#9c7434);box-shadow:0 3px 8px rgba(0,0,0,.3);}
+.mini-skewer .veg{width:38px;height:38px;margin-top:24px;}
+.wind-lines{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:12px;}
+.wind-line{position:absolute;left:0;height:2px;background:rgba(255,255,255,.55);border-radius:2px;animation:windmove 1.1s linear infinite;}
+@keyframes windmove{from{transform:translateX(-60px);opacity:0}20%{opacity:.85}to{transform:translateX(280px);opacity:0}}
+
+/* 陶坛 / 腌层 / 卤水 */
+.jar{position:relative;width:150px;height:170px;border-radius:26px 26px 34px 34px / 20px 20px 38px 38px;background:linear-gradient(160deg,#bd8f57,#8a5f33);box-shadow:0 8px 20px rgba(0,0,0,.3);}
+.jar-mouth{position:absolute;top:4px;left:10px;right:10px;height:12px;border-radius:7px;background:#6b4522;z-index:2;}
+.jar-cavity{position:absolute;left:13px;right:13px;top:14px;bottom:9px;border-radius:14px 14px 20px 20px;background:#f3ead8;overflow:hidden;}
+.jar-content{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,#6f9c46 0 13px,#f2ead2 13px 21px);transition:height .3s;}
+.jar .brine{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#d8a95e,#b97f38);transition:height .3s;}
+.jar .fill{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#a9763f,#8a5a28);transition:height .3s;}
+.jar.open-top{overflow:visible;}
+.mud-seal{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:112px;height:34px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%, #a96a48, #7a4526 70%, #5c3218);box-shadow:0 4px 10px rgba(0,0,0,.3);}
+
+/* 木榨装置 */
+.press{position:relative;width:180px;height:190px;}
+.press-post{position:absolute;top:0;bottom:0;width:12px;background:linear-gradient(180deg,#7a5630,#5c3e1e);border-radius:4px;}
+.press-post.left{left:8px;}
+.press-post.right{right:8px;}
+.press-beam{position:absolute;top:18px;left:0;right:0;height:16px;background:linear-gradient(180deg,#8a6234,#6b4a22);border-radius:6px;}
+.press-rod{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:26px;height:104px;background:linear-gradient(180deg,#9c7434,#7a5626);border-radius:6px;cursor:grab;touch-action:none;transition:transform .15s;box-shadow:0 3px 8px rgba(0,0,0,.25);}
+.press-rod.pressed{transform:translateX(-50%) translateY(14px);}
+.press-tank{position:absolute;bottom:0;left:24px;right:24px;height:70px;border:3px solid #7a4a26;border-radius:12px 12px 16px 16px;background:#e9dcc2;overflow:hidden;}
+.press-brine{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#cf9a4e,#a8742f);transition:height .2s;}
+.press-drip{position:absolute;right:16px;bottom:-16px;width:4px;height:16px;background:#b97f38;border-radius:2px;opacity:0;transition:opacity .2s;}
+
+/* 泥团 */
+.mud{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #a96a48, #7a4526 60%, #5c3218);box-shadow:inset -4px -6px 10px rgba(0,0,0,.3), 0 6px 14px rgba(0,0,0,.3);cursor:grab;touch-action:none;user-select:none;}
+
+/* 候选元素与拖放区 */
+.zone-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.tray{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:16px;border-radius:14px;background:rgba(255,255,255,.18);border:1px dashed rgba(120,90,40,.45);}
+.zone-slot{width:64px;height:64px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 4px 10px rgba(0,0,0,.14);}
+.dropzone{
+    border:2px dashed #b8a678;border-radius:14px;background:rgba(255,255,255,.4);
+    display:flex;align-items:center;justify-content:center;text-align:center;color:var(--grey);
+    font-size:13px;padding:14px;gap:8px;flex-wrap:wrap;
+}
+.dropzone.hot{border-color:var(--gold);background:rgba(200,146,42,.16);}
+
+/* 提示反馈 */
+.play-feedback{
+    width:100%;font-size:13px;color:var(--clay);background:#f2ebdc;border-left:3px solid var(--gold);
+    padding:9px 13px;border-radius:0 8px 8px 0;line-height:1.7;min-height:0;
+}
+.play-feedback.warn{color:#b04a3a;border-left-color:#b04a3a;}
+
+/* 盐粒 */
+.salt{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.95;animation:saltdrop .6s ease-in forwards;pointer-events:none;}
+@keyframes saltdrop{from{transform:translateY(0);opacity:.95}to{transform:translateY(80px);opacity:0}}
+
+.wind-btn{
+    border:none;cursor:pointer;background:var(--primary);color:#fff;font-family:var(--font-title);
+    font-size:14px;letter-spacing:1px;padding:9px 16px;border-radius:10px;
+}
+.wind-btn:hover{background:var(--gold);color:#3a2a06;}
+
+/* 通关结算 */
+.lab-result{display:none;text-align:center;padding:10px 6px;}
+.lab-result img{width:100%;max-width:340px;border-radius:14px;margin:14px auto;display:block;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.result-grade{font-family:var(--font-title);font-size:26px;color:var(--clay);letter-spacing:3px;margin:6px 0;}
+.result-stars{font-size:20px;color:var(--gold);letter-spacing:4px;margin:6px 0;}
+.result-meta{font-size:14px;color:var(--grey);margin:4px 0;}
+.result-best{font-family:var(--font-title);font-size:14px;color:var(--gold);margin:6px 0;}
+.result-text{font-size:15px;color:var(--grey);line-height:1.9;max-width:520px;margin:8px auto 18px;}
+
+/* ===== 吃法分享墙 ===== */
+    .wall-body{padding:22px 30px 30px;display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start;}
+    .recipe-form{
+        background:#f2ebdc;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;
+    }
+    .recipe-form h3{font-family:var(--font-title);color:var(--primary);font-size:18px;margin:0 0 2px;letter-spacing:1px;}
+    .form-field{display:flex;flex-direction:column;gap:6px;}
+    .form-field label{font-family:var(--font-title);font-size:14px;color:#4a4a42;letter-spacing:1px;}
+    .form-field input,.form-field textarea,.form-field select{
+        border:1px solid #d8c9a8;border-radius:9px;padding:10px 12px;font-family:var(--font-body);
+        font-size:15px;background:#fff;color:var(--ink);outline:none;transition:.2s;
+    }
+    .form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(47,107,79,.15);}
+    .form-field textarea{resize:vertical;min-height:84px;line-height:1.8;}
+    .img-pick{
+        border:1px dashed #c8b486;border-radius:9px;padding:12px;cursor:pointer;text-align:center;
+        font-size:14px;color:var(--grey);background:#fff;transition:.2s;
+    }
+    .img-pick:hover{border-color:var(--gold);color:var(--clay);}
+    .img-preview{margin-top:8px;border-radius:9px;overflow:hidden;display:none;}
+    .img-preview img{width:100%;height:150px;object-fit:cover;display:block;}
+
+    .wall-side{display:flex;flex-direction:column;gap:16px;min-width:0;}
+    .filter-chips{display:flex;gap:8px;flex-wrap:wrap;}
+    .chip{
+        border:1px solid #d8c9a8;background:#fff;color:var(--grey);border-radius:18px;
+        padding:7px 15px;font-size:14px;cursor:pointer;font-family:var(--font-body);transition:.2s;
+    }
+    .chip:hover{border-color:var(--gold);color:var(--clay);}
+    .chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+    .recipe-card{
+        background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+        box-shadow:0 6px 18px rgba(0,0,0,.12);transition:.25s;
+    }
+    .recipe-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.18);}
+    .recipe-thumb{height:150px;background:#ece2cd;position:relative;display:flex;align-items:center;justify-content:center;}
+    .recipe-thumb img{width:100%;height:100%;object-fit:cover;}
+    .thumb-placeholder{font-size:16px;color:#b8a678;font-family:var(--font-title);letter-spacing:2px;}
+    .recipe-tag{position:absolute;top:10px;left:10px;background:rgba(31,77,56,.92);color:#fff;font-size:12px;padding:4px 10px;border-radius:14px;}
+    .recipe-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+    .recipe-card-title{font-family:var(--font-title);font-size:17px;color:var(--primary);letter-spacing:1px;margin:0;}
+    .recipe-card-desc{font-size:14px;color:var(--grey);line-height:1.8;margin:0;flex:1;}
+    .recipe-card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;}
+    .recipe-author{font-size:13px;color:var(--clay);}
+    .like-btn{
+        border:none;background:#f2ebdc;color:var(--clay);border-radius:16px;padding:6px 12px;
+        font-size:13px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px;
+    }
+    .like-btn:hover{background:#e7ddc9;}
+    .like-btn.liked{background:var(--gold);color:#3a2a06;}
+    .card-actions{display:flex;gap:8px;align-items:center;}
+    .del-btn{border:none;background:transparent;color:#b04a3a;font-size:13px;cursor:pointer;padding:6px 8px;}
+    .del-btn:hover{text-decoration:underline;}
+    .wall-empty{text-align:center;color:var(--grey);padding:40px 10px;font-size:15px;}
+
+    /* ===== 创新吃法大赛 ===== */
+    .contest{
+        margin:0 0 22px;border-radius:16px;padding:24px 26px;color:#fff;position:relative;overflow:hidden;
+        background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);
+        box-shadow:0 10px 28px rgba(31,77,56,.28);
+    }
+    .contest::after{
+        content:'';position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border-radius:50%;
+        background:rgba(255,255,255,.1);
+    }
+    .contest-tag{
+        display:inline-block;background:var(--gold);color:#3a2a06;font-family:var(--font-title);
+        font-size:13px;letter-spacing:2px;padding:5px 13px;border-radius:14px;margin-bottom:12px;
+    }
+    .contest h3{font-family:var(--font-title);font-size:clamp(20px,2.6vw,25px);letter-spacing:2px;margin:0 0 8px;position:relative;z-index:1;}
+    .contest .contest-desc{font-size:14px;line-height:1.85;opacity:.93;margin:0 0 18px;max-width:660px;position:relative;z-index:1;}
+    .prize-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;z-index:1;}
+    .prize-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px;}
+    .prize-rank{font-family:var(--font-title);font-size:16px;letter-spacing:1px;margin-bottom:8px;}
+    .prize-rank.gold{color:#ffd97a;}
+    .prize-rank.silver{color:#ececec;}
+    .prize-rank.bronze{color:#e6b489;}
+    .prize-gift{font-size:14px;line-height:1.7;opacity:.96;}
+    .prize-count{font-size:12px;opacity:.75;margin-top:5px;}
+    .contest-note{font-size:12px;opacity:.72;margin-top:16px;position:relative;z-index:1;}
+
+    /* ===== 响应式 ===== */
+    @media (max-width:880px){
+        .lab-stage{grid-template-columns:1fr;}
+        .play-box{min-height:230px;}
+        .wall-body{grid-template-columns:1fr;}
+        .prize-grid{grid-template-columns:1fr;}
+    }
+    @media (max-width:560px){
+        .panel-head{padding:20px 18px 0;}
+        .lab-body,.wall-body{padding:18px 16px 22px;}
+        .recipe-grid{grid-template-columns:1fr;}
+        .step-dot{width:26px;height:26px;font-size:13px;}
+    }
+
+@media (max-width:400px){
+    .play-box{padding:12px}
+    .lab-actions{width:100%}
+    .btn-primary,.btn-ghost{flex:1;justify-content:center}
+    .wall-body{padding:16px 14px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <div class="logo"><img src="image/ui/logo.png" alt="标志" onerror="this.style.display='none'"></div>
+        <div>
+            <div class="site-name">一碟小菜 百年风味</div>
+            <div class="site-sub">重庆涪陵榨菜融合新闻专题</div>
+        </div>
+    </div>
+    <nav class="nav-group">
+        <button class="nav-button" onclick="go('index.html')">风味</button>
+        <button class="nav-button" onclick="go('deep.html')">守正</button>
+        <button class="nav-button" onclick="go('data.html')">数说</button>
+        <button class="nav-button" onclick="go('brief.html')">快讯</button>
+        <button class="nav-button" onclick="go('media.html')">影像</button>
+        <button class="nav-button active" onclick="go('community.html')">众谈</button>
+    </nav>
+</header>
+
+<section class="page-banner" style="padding-bottom:20px">
+    <span class="kicker">众谈</span>
+    <h1 class="page-title">亲手做一坛榨菜，尝一口新吃法</h1>
+    <div class="rule"></div>
+    <p class="page-desc">六步互动走完一坛榨菜的诞生，再把你的创意吃法与留言留在分享墙。</p>
+</section>
+
+<div class="interactive-wrap">
+
+    <!-- ============ 功能一：工艺体验馆 ============ -->
+    <section class="panel" id="lab">
+        <div class="panel-head">
+            <span class="panel-kicker">工 艺 体 验 馆</span>
+            <h2 class="panel-title">六步走完一坛榨菜的诞生</h2>
+            <p class="panel-desc">涪陵榨菜的传统手艺讲究“三清三洗、三腌三榨”。下面挑出六道代表性工序，跟着提示一步步动手，看看青菜头怎样变成一坛脆嫩榨菜。</p>
+        </div>
+        <div class="lab-body">
+
+            <!-- 游戏进行区 -->
+            <div id="stageArea">
+                <div class="lab-top">
+                    <div class="lab-progress" id="progress"></div>
+                    <div class="lab-status">
+                        <span>用时 <b id="statTime">0.0s</b></span>
+                        <span>失误 <b id="statMistake">0</b></span>
+                    </div>
+                </div>
+                <div class="lab-stage">
+                    <div class="play-box">
+                        <span class="stage-badge" id="stageBadge"></span>
+                        <span class="stage-done-mark" id="stageDone">✓</span>
+                        <img class="bg" id="stageImg" alt="工序场景" onerror="this.style.opacity='0'">
+                        <div class="play-layer" id="playBox"></div>
+                    </div>
+                    <div class="stage-info">
+                        <h3 class="stage-name" id="stageName"></h3>
+                        <p class="stage-text" id="stageText"></p>
+                        <div class="stage-tip" id="stageTip"></div>
+                        <div class="play-feedback" id="playFeedback" style="display:none"></div>
+                        <div class="lab-actions">
+                            <button class="btn-primary" id="mainBtn" onclick="onMainClick()" style="display:none"></button>
+                            <button class="btn-ghost" onclick="restartGame()">重新开始</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 通关结算 -->
+            <div class="lab-result" id="resultArea">
+                <img id="resultImg" src="image/game/07-成品榨菜.png" alt="成品榨菜" onerror="this.style.display='none'">
+                <div class="result-grade" id="resultGrade"></div>
+                <div class="result-stars" id="resultStars"></div>
+                <div class="result-meta" id="resultMeta"></div>
+                <div class="result-best" id="resultBest"></div>
+                <p class="result-text" id="resultText"></p>
+                <button class="btn-primary" onclick="restartGame()">再做一坛</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ 功能二：创新吃法分享墙 ============ -->
+    <section class="panel" id="wall">
+        <div class="panel-head">
+            <span class="panel-kicker">创 新 吃 法 分 享</span>
+            <h2 class="panel-title">一碟榨菜，还能怎么吃？</h2>
+            <p class="panel-desc">拌面、炒饭、配汤、当零食，甚至搭进咖啡里——把你的创意吃法写下来，附一张图，留在这面墙上给大家参考。</p>
+        </div>
+
+        <!-- 创新吃法大赛 -->
+        <div class="contest">
+            <span class="contest-tag">征稿中 · 创新吃法大赛</span>
+            <h3>第一届「一碟小菜」创新吃法大赛</h3>
+            <p class="contest-desc">把你脑子里的榨菜创意吃法晒出来——拌面、炒饭、汤羹、零食，或是意想不到的搭配。编辑部将依据创意、搭配完成度与口味表达评选获奖作品；在下方表单投稿，即视为参赛。</p>
+            <div class="prize-grid">
+                <div class="prize-card">
+                    <div class="prize-rank gold">一等奖 · 1 名</div>
+                    <div class="prize-gift">榨菜全家福礼盒 + 全年榨菜尝鲜礼包</div>
+                    <div class="prize-count">招牌口味组合装一份</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-rank silver">二等奖 · 2 名</div>
+                    <div class="prize-gift">精装榨菜礼盒一提</div>
+                    <div class="prize-count">佐餐下饭组合装</div>
+                </div>
+                <div class="prize-card">
+                    <div class="prize-rank bronze">三等奖 · 3 名</div>
+                    <div class="prize-gift">招牌袋装榨菜组合</div>
+                    <div class="prize-count">另设优秀奖若干，赠伴手小礼包</div>
+                </div>
+            </div>
+            <div class="contest-note">* 本活动为课程融合新闻作品演示，奖品、名额与评选结果均为虚构，不真实开展、不兑现。</div>
+        </div>
+
+        <div class="wall-body">
+
+            <!-- 投稿表单 -->
+            <form class="recipe-form" id="recipeForm" onsubmit="submitRecipe(event)">
+                <h3>分享你的吃法</h3>
+                <div class="form-field">
+                    <label for="fAuthor">昵称（可选）</label>
+                    <input id="fAuthor" type="text" maxlength="16" placeholder="例如：厨房新手">
+                </div>
+                <div class="form-field">
+                    <label for="fTitle">吃法标题 *</label>
+                    <input id="fTitle" type="text" maxlength="24" placeholder="例如：榨菜蛋炒饭" required>
+                </div>
+                <div class="form-field">
+                    <label for="fDesc">做法与口感 *</label>
+                    <textarea id="fDesc" maxlength="200" placeholder="用料、步骤、口感都可以写" required></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="fTag">归类标签</label>
+                    <select id="fTag">
+                        <option>拌面</option>
+                        <option>炒饭</option>
+                        <option>汤羹</option>
+                        <option>零食</option>
+                        <option>下酒</option>
+                        <option>佐餐</option>
+                        <option>创意搭配</option>
+                        <option>佐料</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label>配图（可选，仅存本机）</label>
+                    <div class="img-pick" onclick="document.getElementById('fImg').click()">点击选择一张图片</div>
+                    <input id="fImg" type="file" accept="image/*" style="display:none" onchange="previewImg(event)">
+                    <div class="img-preview" id="imgPreview"><img id="imgPreviewImg" alt="配图预览"></div>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%;">发布吃法</button>
+            </form>
+
+            <!-- 分享墙 -->
+            <div class="wall-side">
+                <div class="filter-chips" id="filterChips"></div>
+                <div class="recipe-grid" id="recipeGrid"></div>
+                <div class="wall-empty" id="wallEmpty" style="display:none">这个分类下还没有吃法，来做第一个分享吧。</div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<footer class="footer">
+    <div>《一碟小菜，百年风味——重庆涪陵榨菜的守正创新之路》｜ 学生融合新闻作品</div>
+    <div class="links">
+        <a href="index.html">风味</a><a href="deep.html">守正</a><a href="data.html">数说</a>
+        <a href="brief.html">快讯</a><a href="media.html">影像</a><a href="community.html">众谈</a>
+    </div>
+    <div class="src-note">你的吃法分享仅保存在本机浏览器，不会上传或共享；墙内预置吃法为依据公开食谱整理的示例。</div>
+</footer>
+
+<script>
+function go(url){ window.location.href = url; }
+function escapeHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ===================== 一、工艺体验小游戏 ===================== */
+function el(tag, cls){ const e = document.createElement(tag); if(cls) e.className = cls; return e; }
+function hitZone(zone, x, y){ const r = zone.getBoundingClientRect(); return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom; }
+function resetDrag(el){ el.style.position=''; el.style.left=''; el.style.top=''; el.style.zIndex=''; el.style.margin=''; el.style.transform=''; }
+
+/* 通用拖拽：pointer 事件，兼容手机与鼠标；用 transform 平移，保留原占位避免布局位移 */
+function attachDrag(el, zones, onDrop, onMiss){
+    el.addEventListener('pointerdown', function(e){
+        e.preventDefault();
+        const rect = el.getBoundingClientRect();
+        const offX = e.clientX - rect.left, offY = e.clientY - rect.top;
+        el.style.zIndex = 50;
+        el.style.transform = 'none';
+        const move = function(ev){
+            const dx = ev.clientX - offX - rect.left;
+            const dy = ev.clientY - offY - rect.top;
+            el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+            zones.forEach(z => z.classList.toggle('hot', hitZone(z, ev.clientX, ev.clientY)));
+        };
+        const up = function(ev){
+            document.removeEventListener('pointermove', move);
+            document.removeEventListener('pointerup', up);
+            let zone = zones.find(z => hitZone(z, ev.clientX, ev.clientY));
+            if(!zone){
+                const r = el.getBoundingClientRect();
+                zone = zones.find(z => hitZone(z, r.x+r.width/2, r.y+r.height/2));
+            }
+            zones.forEach(z => z.classList.remove('hot'));
+            if(zone){ onDrop(el, zone); } else { el.style.transform='none'; onMiss(el); }
+        };
+        document.addEventListener('pointermove', move);
+        document.addEventListener('pointerup', up);
+    });
+}
+
+/* 工序场景配图（写实纪实摄影） */
+const GAME_IMG = {
+    s1:'image/game/01-选料剥皮.png',
+    s2:'image/game/02-穿串上架.png',
+    s3:'image/game/03-风脱水.png',
+    s4:'image/game/04-三腌入坛.png',
+    s5:'image/game/05-三榨去卤.png',
+    s6:'image/game/06-装坛封泥.png'
+};
+
+const STAGES = [
+    {
+        badge:'第 1 关 · 选料剥皮', name:'挑出三颗饱满的青菜头',
+        img:GAME_IMG.s1,
+        text:'制作榨菜的原料是茎瘤芥，涪陵人叫它“青菜头”。选料要挑个头紧实、瘤状凸起饱满、色泽青绿的；空心发软、已经发蔫的入不了坛。',
+        tip:'点选三颗饱满青绿的菜头；点到发蔫的会记一次失误。',
+        setup(box, api){
+            const row = el('div','stage-row');
+            const tray = el('div','tray');
+            const board = el('div','pick-board');
+            const label = el('div','pick-label'); label.textContent='已选料 · 剥皮待用';
+            const pickedRow = el('div','zone-row');
+            const goods=[true,false,true,true,false];
+            let picked=0;
+            goods.forEach(good=>{
+                const v=el('div','veg'+(good?'':' bad'));
+                v.onclick=()=>{
+                    if(v.classList.contains('picked')) return;
+                    if(good){
+                        v.classList.add('picked');
+                        pickedRow.appendChild(v);
+                        picked++;
+                        api.setProgress(picked/3*100);
+                        if(picked===3) api.complete();
+                    }else{
+                        api.mistake();
+                        v.classList.add('shake');
+                        api.feedback('这颗空心发软、已经发蔫，换一颗饱满的试试。', true);
+                        setTimeout(()=>v.classList.remove('shake'),400);
+                    }
+                };
+                tray.appendChild(v);
+            });
+            board.appendChild(label); board.appendChild(pickedRow);
+            row.appendChild(tray); row.appendChild(board);
+            box.appendChild(row);
+        }
+    },
+    {
+        badge:'第 2 关 · 穿串上架', name:'把菜头一颗颗穿上竹串',
+        img:GAME_IMG.s2,
+        text:'菜头一颗颗穿上竹串，颗与颗之间留出透气的间隙。穿串是为了让江风与阳光均匀穿过每一颗，不至于闷坏。',
+        tip:'按住菜头，拖到上方竹串的空位里；没放上去会弹回原处。',
+        setup(box, api){
+            const skewer=el('div','skewer');
+            const rings=[];
+            for(let i=0;i<3;i++){
+                const r=el('div','ring');
+                r.style.left=(22+i*28)+'%';
+                skewer.appendChild(r); rings.push(r);
+            }
+            const tray=el('div','tray');
+            let placed=0;
+            for(let i=0;i<3;i++){
+                const v=el('div','veg');
+                tray.appendChild(v);
+                attachDrag(v, rings, (el,zone)=>{
+                    if(el.dataset.in) return;
+                    el.dataset.in='1';
+                    resetDrag(el);
+                    zone.appendChild(el);
+                    placed++;
+                    api.setProgress(placed/3*100);
+                    if(placed===3) api.complete();
+                }, el=>resetDrag(el));
+            }
+            box.appendChild(skewer); box.appendChild(tray);
+        }
+    },
+    {
+        badge:'第 3 关 · 风脱水', name:'挂上竹架，交给江风',
+        img:GAME_IMG.s3,
+        text:'竹串挂上晾晒架，慢慢由长江口的风与太阳抽走水分。风脱水不像暴晒那样猛，菜头失水后回软、表皮起皱，脆嫩的底子就此留下。',
+        tip:'先把菜串拖上架挂钩，再点“扇风加速”帮它风干；菜头会逐渐回软起皱。',
+        setup(box, api){
+            const rack=el('div','rack');
+            rack.appendChild(el('div','rack-beam'));
+            const hook=el('div','rack-hook'); rack.appendChild(hook);
+            const string=el('div','mini-skewer');
+            const vegs=[];
+            for(let i=0;i<3;i++){ const v=el('div','veg'); string.appendChild(v); vegs.push(v); }
+            const windBtn=el('button','wind-btn'); windBtn.textContent='扇风加速'; windBtn.style.display='none';
+            const windLayer=el('div','wind-lines'); windLayer.style.display='none';
+            let hung=false, dry=0, timer=null;
+            function tick(){
+                dry+=4;
+                if(dry>=100){ dry=100; if(timer){clearInterval(timer); timer=null;} api.complete(); }
+                api.setProgress(dry);
+                vegs.forEach(v=>v.classList.toggle('wilt', dry>40));
+            }
+            function startWindLines(){
+                if(windLayer.style.display==='block') return;
+                windLayer.style.display='block';
+                for(let i=0;i<4;i++){
+                    const ln=el('div','wind-line');
+                    ln.style.top=(15+i*22)+'%';
+                    ln.style.animationDelay=(i*0.25)+'s';
+                    windLayer.appendChild(ln);
+                }
+            }
+            attachDrag(string, [rack], el=>{
+                if(hung) return;
+                hung=true;
+                resetDrag(el);
+                hook.appendChild(el);
+                el.style.position='relative';
+                el.style.top='30px';
+                windBtn.style.display='inline-block';
+                timer=setInterval(tick, 300);
+            }, el=>resetDrag(el));
+            windBtn.onclick=()=>{ if(!hung) return; startWindLines(); tick(); };
+            rack.appendChild(windLayer);
+            box.appendChild(rack); box.appendChild(string); box.appendChild(windBtn);
+            api.setCleanup(()=>{ if(timer) clearInterval(timer); });
+        }
+    },
+    {
+        badge:'第 4 关 · 三腌入坛', name:'一层菜头一层盐，层层压实',
+        img:GAME_IMG.s4,
+        text:'“三腌”：把脱水菜头入坛，一层菜头一层盐，层层压实。反复腌制让盐分渗进菜心，卤水渐渐析出，咸鲜慢慢入骨。',
+        tip:'反复点“撒盐压实”，菜层与盐层逐层叠起，坛底卤水随之升高。',
+        setup(box, api){
+            const jar=el('div','jar'); jar.style.height='170px';
+            const mouth=el('div','jar-mouth');
+            const cavity=el('div','jar-cavity');
+            const content=el('div','jar-content'); cavity.appendChild(content);
+            const brine=el('div','brine'); cavity.appendChild(brine);
+            jar.append(mouth,cavity);
+            const saltBtn=el('button','wind-btn'); saltBtn.textContent='撒盐压实';
+            let salt=0;
+            saltBtn.onclick=()=>{
+                salt+=9;
+                if(salt>=100){ salt=100; api.complete(); }
+                api.setProgress(salt);
+                content.style.height=(salt*0.62)+'%';
+                brine.style.height=(salt*0.32)+'%';
+                for(let k=0;k<5;k++){
+                    const s=el('div','salt');
+                    s.style.left=(20+Math.random()*80)+'px';
+                    s.style.top='10px';
+                    cavity.appendChild(s);
+                    setTimeout(()=>s.remove(),600);
+                }
+            };
+            box.appendChild(jar); box.appendChild(saltBtn);
+        }
+    },
+    {
+        badge:'第 5 关 · 三榨去卤', name:'长按压榨，挤走卤水',
+        img:GAME_IMG.s5,
+        text:'“三榨”：用压榨把多余卤水压出去。反复压榨之后，菜头水分收得恰当，口感脆而不绵、咸而不浮，这是榨菜“脆”的关键一步。',
+        tip:'按住压榨杆不放持续下压，松开即停；卤水压出、水位下降即过关。',
+        setup(box, api){
+            const press=el('div','press');
+            const postL=el('div','press-post left'), postR=el('div','press-post right');
+            const beam=el('div','press-beam');
+            const rod=el('div','press-rod');
+            const tank=el('div','press-tank');
+            const brine=el('div','press-brine'); brine.style.height='70%'; tank.appendChild(brine);
+            const drip=el('div','press-drip');
+            press.append(postL,postR,beam,rod,tank,drip);
+            let pressP=0, hold=null;
+            const start=()=>{
+                rod.classList.add('pressed');
+                drip.style.opacity='1';
+                hold=setInterval(()=>{
+                    pressP+=7;
+                    if(pressP>=100){ pressP=100; stop(); api.complete(); }
+                    api.setProgress(pressP);
+                    brine.style.height=Math.max(0,70-pressP*0.6)+'%';
+                },120);
+            };
+            const stop=()=>{ rod.classList.remove('pressed'); drip.style.opacity='0'; clearInterval(hold); };
+            rod.addEventListener('pointerdown', e=>{ e.preventDefault(); try{rod.setPointerCapture(e.pointerId);}catch(_){} start(); });
+            rod.addEventListener('pointerup', stop);
+            rod.addEventListener('pointercancel', stop);
+            rod.addEventListener('pointerleave', stop);
+            box.appendChild(press);
+            api.setCleanup(stop);
+        }
+    },
+    {
+        badge:'第 6 关 · 装坛封泥', name:'装坛压实，泥封坛口',
+        img:GAME_IMG.s6,
+        text:'拌入香料配料，装入陶坛，坛口封泥静待发酵。时间把盐分、香料与菜头融为一体——一坛地道的涪陵榨菜，就此酿成。',
+        tip:'先点“装入榨菜”把菜坯装满坛，再把泥团拖到坛口封好。',
+        setup(box, api){
+            const jar=el('div','jar open-top'); jar.style.height='150px';
+            const mouth=el('div','jar-mouth');
+            const cavity=el('div','jar-cavity');
+            const fill=el('div','fill'); cavity.appendChild(fill);
+            const seal=el('div','mud-seal'); seal.style.display='none'; jar.appendChild(seal);
+            jar.append(mouth,cavity);
+            const row=el('div','stage-row'); row.appendChild(jar);
+            const fillBtn=el('button','wind-btn'); fillBtn.textContent='装入榨菜';
+            const mud=el('div','mud'); mud.style.display='none'; row.appendChild(mud);
+            let filled=0;
+            fillBtn.onclick=()=>{
+                filled++;
+                fill.style.height=Math.min(78, filled/3*78)+'%';
+                api.setProgress(filled/3*100);
+                if(filled>=3){
+                    fillBtn.style.display='none';
+                    mud.style.display='block';
+                    api.feedback('菜坯已装坛压实，现在把泥团封到坛口。');
+                }
+            };
+            attachDrag(mud,[jar], ()=>{
+                mud.style.display='none';
+                seal.style.display='block';
+                api.complete();
+            }, el=>resetDrag(el));
+            box.appendChild(row); box.appendChild(fillBtn);
+        }
+    }
+];
+
+const game = { index:0, mistakes:0, startTs:0, elapsed:0, done:false, timer:null, clock:null, _cleanup:null };
+
+function feedback(msg, warn){
+    const f = document.getElementById('playFeedback');
+    f.style.display = msg ? 'block' : 'none';
+    f.textContent = msg || '';
+    f.classList.toggle('warn', !!warn);
+}
+
+function updateStatus(){
+    document.getElementById('statMistake').textContent = game.mistakes;
+    const t = game.startTs ? ((game.done ? game.elapsed : Date.now()-game.startTs)/1000) : 0;
+    document.getElementById('statTime').textContent = t.toFixed(1) + 's';
+}
+
+function renderProgress(){
+    const box = document.getElementById('progress');
+    box.innerHTML = '';
+    STAGES.forEach((s,i)=>{
+        const dot = el('div','step-dot' + (i<game.index?' passed':(i===game.index?' current':'')));
+        dot.textContent = i+1;
+        box.appendChild(dot);
+        if(i<STAGES.length-1){
+            const line = el('div','step-line' + (i<game.index?' passed':''));
+            box.appendChild(line);
+        }
+    });
+}
+
+function makeApi(){
+    return {
+        setProgress(p){
+            let meter = document.getElementById('playMeter');
+            if(!meter){
+                const row = el('div','meter-row');
+                const lab = el('span','meter-label'); lab.textContent='工序进度';
+                const meterBox = el('div','meter'); meter = el('div','meter-fill'); meter.id='playMeter';
+                meterBox.appendChild(meter); row.appendChild(lab); row.appendChild(meterBox);
+                document.getElementById('playBox').appendChild(row);
+            }
+            meter.style.width = Math.min(100, p) + '%';
+        },
+        mistake(){ game.mistakes++; updateStatus(); },
+        feedback,
+        setCleanup(fn){ game._cleanup = fn; },
+        complete(){
+            game.done = true;
+            document.getElementById('stageDone').style.display = 'flex';
+            const btn = document.getElementById('mainBtn');
+            btn.style.display = 'inline-flex';
+            btn.textContent = game.index < STAGES.length-1 ? '下一步 →' : '查看成品';
+        }
+    };
+}
+
+function renderStage(){
+    if(game._cleanup){ game._cleanup(); game._cleanup=null; }
+    const s = STAGES[game.index];
+    game.done = false;
+    if(game.index===0 && !game.startTs) game.startTs = Date.now();
+    document.getElementById('stageBadge').textContent = s.badge;
+    document.getElementById('stageName').textContent = s.name;
+    document.getElementById('stageText').textContent = s.text;
+    document.getElementById('stageTip').textContent = s.tip;
+    const img = document.getElementById('stageImg');
+    img.style.opacity = '1'; img.src = s.img;
+    document.getElementById('stageDone').style.display = 'none';
+    feedback('');
+    const box = document.getElementById('playBox');
+    box.innerHTML = '';
+    const btn = document.getElementById('mainBtn');
+    btn.style.display = 'none'; btn.textContent = '';
+    const api = makeApi();
+    s.setup(box, api);
+    renderProgress();
+    updateStatus();
+}
+
+function onMainClick(){
+    if(!game.done) return;
+    if(game.index < STAGES.length-1){
+        game.index++;
+        renderStage();
+    } else {
+        finishGame();
+    }
+}
+
+function finishGame(){
+    game.done = true;
+    game.elapsed = Date.now() - game.startTs;
+    clearInterval(game.timer);
+    clearInterval(game.clock);
+    document.getElementById('stageArea').style.display = 'none';
+    const area = document.getElementById('resultArea');
+    area.style.display = 'block';
+
+    const m = game.mistakes;
+    const stars = m<=1 ? 3 : m<=3 ? 2 : 1;
+    let grade, text;
+    if(stars===3){
+        grade = '非遗小传人';
+        text = '六道工序走得齐整，几乎没有返工，一坛好榨菜已经酿成。再去《守正》看看这门手艺的守与变。';
+    } else if(stars===2){
+        grade = '手艺入门者';
+        text = '大体走顺了，还有一两处返工，不妨回头再练一遍手上的准头。';
+    } else {
+        grade = '初尝鲜味';
+        text = '先记住这一口脆香；手艺的门道，留待你慢慢摸索。';
+    }
+    const secs = (game.elapsed/1000).toFixed(1);
+    document.getElementById('resultGrade').textContent = grade;
+    document.getElementById('resultStars').textContent = '★'.repeat(stars) + '☆'.repeat(3-stars);
+    document.getElementById('resultMeta').textContent = '用时 ' + secs + ' 秒 · 失误 ' + m + ' 次 · ' + stars + ' 星';
+
+    let best=null, isNew=false;
+    try{ best = JSON.parse(localStorage.getItem('zc_game_best_v2') || 'null'); }catch(e){}
+    if(!best || stars>best.stars || (stars===best.stars && game.elapsed<best.seconds)){
+        best = { stars, seconds:game.elapsed, mistakes:m };
+        isNew = true;
+        try{ localStorage.setItem('zc_game_best_v2', JSON.stringify(best)); }catch(e){}
+    }
+    document.getElementById('resultBest').textContent = isNew ? '🏆 新纪录！' : '历史最佳：' + best.stars + ' 星 · ' + (best.seconds/1000).toFixed(1) + ' 秒';
+    document.getElementById('resultText').textContent = text;
+}
+
+function restartGame(){
+    clearInterval(game.timer);
+    clearInterval(game.clock);
+    if(game._cleanup){ game._cleanup(); game._cleanup=null; }
+    game.index=0; game.mistakes=0; game.elapsed=0; game.done=false; game.startTs=Date.now();
+    document.getElementById('stageArea').style.display='block';
+    document.getElementById('resultArea').style.display='none';
+    renderStage();
+    game.clock = setInterval(updateStatus, 200);
+}
+
+/* ===================== 二、创新吃法分享墙 ===================== */
+const SEED_RECIPES = [
+    { id:'seed1', author:'采编·小渔', tag:'炒饭', title:'榨菜蛋炒饭', desc:'隔夜米饭炒到粒粒分明，碎榨菜与蛋花同锅翻匀，一勺咸香兜底，配什么菜都多余。', img:'image/community-food/01-榨菜蛋炒饭.png', likes:126 },
+    { id:'seed2', author:'食客·阿秋', tag:'汤羹', title:'榨菜肉丝汤', desc:'肉丝滑散，下豆腐与榨菜丝同煮，出锅撒一把葱花。热汤一口下去，鲜得抿嘴。', img:'image/community-food/02-榨菜肉丝汤.png', likes:98 },
+    { id:'seed3', author:'厨房新手', tag:'拌面', title:'榨菜拌凉面', desc:'面过凉水，拌入榨菜末、花生酱与黄瓜丝，夏天最省事的一碗爽口，凉丝丝开胃。', img:'image/community-food/03-榨菜拌凉面.png', likes:87 },
+    { id:'seed4', author:'江边人家', tag:'下酒', title:'榨菜蒸鱼头', desc:'鱼头铺一层榨菜丝上锅蒸，咸鲜压腥，蒸出的汁水拌进米饭，格外香。', img:'image/community-food/04-榨菜蒸鱼头.png', likes:104 },
+    { id:'seed5', author:'粥铺老板', tag:'佐餐', title:'榨菜白粥', desc:'熬得稠糯的白粥，就一撮切细的榨菜，清淡里见鲜，最是落胃暖胃。', img:'image/community-food/05-榨菜白粥.png', likes:76 },
+    { id:'seed6', author:'咖啡试饮员', tag:'创意搭配', title:'榨菜咖啡', desc:'咸脆榨菜搭一口黑咖，咸鲜与微苦相撞，猎奇但意外上头，值得一试。', img:'image/community-food/06-榨菜咖啡.png', likes:63 },
+    { id:'seed7', author:'追剧党', tag:'零食', title:'榨菜拌魔芋爽', desc:'两种脆感叠在一起，淋一点辣油，追剧时一包接一包，停不下来。', img:'image/community-food/07-榨菜拌魔芋爽.png', likes:88 },
+    { id:'seed8', author:'灶上老师傅', tag:'佐料', title:'榨菜鱼调料', desc:'鱼块煎香，下榨菜与豆瓣焖煮，是家常烧鱼提味的小秘诀，肉嫩汤浓。', img:'image/community-food/08-榨菜鱼调料.png', likes:71 }
+];
+
+const LS_KEY = 'zc_recipes_v2';
+const LIKE_KEY = 'zc_recipe_likes_v2';
+let currentFilter = '全部';
+let pendingImg = '';
+
+function loadUserRecipes(){
+    try{ return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); }catch(e){ return []; }
+}
+function saveUserRecipes(list){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(list)); }catch(e){}
+}
+function loadLikes(){
+    try{ return JSON.parse(localStorage.getItem(LIKE_KEY) || '{}'); }catch(e){ return {}; }
+}
+function saveLikes(map){
+    try{ localStorage.setItem(LIKE_KEY, JSON.stringify(map)); }catch(e){}
+}
+
+function allRecipes(){
+    const users = loadUserRecipes().map(r => ({ ...r, mine:true }));
+    return [...users, ...SEED_RECIPES];
+}
+
+function renderChips(){
+    const tags = ['全部','拌面','炒饭','汤羹','零食','下酒','佐餐','创意搭配','佐料'];
+    const box = document.getElementById('filterChips');
+    box.innerHTML = '';
+    tags.forEach(t=>{
+        const chip = document.createElement('button');
+        chip.className = 'chip' + (t === currentFilter ? ' active' : '');
+        chip.textContent = t;
+        chip.onclick = ()=>{ currentFilter = t; renderChips(); renderWall(); };
+        box.appendChild(chip);
+    });
+}
+
+function renderWall(){
+    const list = allRecipes();
+    const filtered = currentFilter === '全部' ? list : list.filter(r => r.tag === currentFilter);
+    const grid = document.getElementById('recipeGrid');
+    grid.innerHTML = '';
+    document.getElementById('wallEmpty').style.display = filtered.length ? 'none' : 'block';
+    const likes = loadLikes();
+
+    filtered.forEach(r=>{
+        const liked = !!likes[r.id];
+        const card = document.createElement('div');
+        card.className = 'recipe-card';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'recipe-thumb';
+        if(r.img){
+            const im = document.createElement('img');
+            im.src = r.img; im.alt = escapeHtml(r.title); im.onerror = ()=>{ im.remove(); thumb.innerHTML = '<span class="thumb-placeholder">小菜</span>'; };
+            thumb.appendChild(im);
+        } else {
+            thumb.innerHTML = '<span class="thumb-placeholder">小菜</span>';
+        }
+        const tag = document.createElement('span');
+        tag.className = 'recipe-tag'; tag.textContent = r.tag;
+        thumb.appendChild(tag);
+
+        const body = document.createElement('div');
+        body.className = 'recipe-card-body';
+        const title = document.createElement('h3');
+        title.className = 'recipe-card-title'; title.textContent = r.title;
+        const desc = document.createElement('p');
+        desc.className = 'recipe-card-desc'; desc.textContent = r.desc;
+        const meta = document.createElement('div');
+        meta.className = 'recipe-card-meta';
+        const author = document.createElement('span');
+        author.className = 'recipe-author'; author.textContent = 'by ' + r.author;
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const likeBtn = document.createElement('button');
+        likeBtn.className = 'like-btn' + (liked ? ' liked' : '');
+        likeBtn.innerHTML = (liked ? '♥' : '♡') + ' ' + (r.likes + (liked ? 1 : 0));
+        likeBtn.onclick = ()=> toggleLike(r.id, r.likes, likeBtn);
+        actions.appendChild(likeBtn);
+
+        if(r.mine){
+            const del = document.createElement('button');
+            del.className = 'del-btn'; del.textContent = '删除';
+            del.onclick = ()=> deleteRecipe(r.id);
+            actions.appendChild(del);
+        }
+        meta.appendChild(author); meta.appendChild(actions);
+        body.appendChild(title); body.appendChild(desc); body.appendChild(meta);
+        card.appendChild(thumb); card.appendChild(body);
+        grid.appendChild(card);
+    });
+}
+
+function toggleLike(id, baseLikes, btn){
+    const likes = loadLikes();
+    const now = !likes[id];
+    likes[id] = now;
+    saveLikes(likes);
+    btn.classList.toggle('liked', now);
+    btn.innerHTML = (now ? '♥' : '♡') + ' ' + (baseLikes + (now ? 1 : 0));
+}
+
+function deleteRecipe(id){
+    if(!confirm('确定删除这条吃法吗？')) return;
+    const users = loadUserRecipes().filter(r => r.id !== id);
+    saveUserRecipes(users);
+    renderWall();
+}
+
+function previewImg(e){
+    const file = e.target.files && e.target.files[0];
+    if(!file){ pendingImg = ''; return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+        pendingImg = ev.target.result;
+        const prev = document.getElementById('imgPreview');
+        document.getElementById('imgPreviewImg').src = pendingImg;
+        prev.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+}
+
+function submitRecipe(ev){
+    ev.preventDefault();
+    const author = document.getElementById('fAuthor').value.trim() || '匿名食客';
+    const title = document.getElementById('fTitle').value.trim();
+    const desc = document.getElementById('fDesc').value.trim();
+    const tag = document.getElementById('fTag').value;
+    if(!title || !desc) return;
+
+    const users = loadUserRecipes();
+    users.unshift({
+        id:'u' + Date.now(),
+        author, title, desc, tag,
+        img: pendingImg || '',
+        likes: 0
+    });
+    saveUserRecipes(users);
+
+    document.getElementById('recipeForm').reset();
+    pendingImg = '';
+    document.getElementById('imgPreview').style.display = 'none';
+    currentFilter = '全部';
+    renderChips(); renderWall();
+}
+
+/* 入场动画（容错：无 gsap 时静默） */
+(function init(){
+    restartGame();
+    renderChips();
+    renderWall();
+    if(typeof gsap !== 'undefined'){
+        gsap.from('.panel', { y:30, opacity:0, duration:0.6, stagger:0.15, delay:0.15, ease:'power2.out' });
+    }
+})();
+</script>
+</body>
+</html>

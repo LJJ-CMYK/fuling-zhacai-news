@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一碟小菜，百年风味 —— 重庆涪陵榨菜的守正创新之路</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+:root{
+    --font-title:"Source Han Serif CN","SimSun","Songti SC",serif;
+    --font-body:"KaiTi","STKaiti","楷体",serif;
+    --primary:#1f4d38;
+    --primary-light:#2f6b4f;
+    --gold:#c8922a;
+    --clay:#8b4a2b;
+    --paper:#f7f2e7;
+    --ink:#2b2b28;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:var(--font-body);
+    background-image:url('image/ui/背景.png');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:#fff;
+    overflow-x:hidden;
+}
+.header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 32px;
+    background-image:url('image/ui/导航栏背景.png');
+    background-size:cover;background-position:center;
+    backdrop-filter:blur(5px);
+    position:sticky;top:0;z-index:1000;min-height:64px;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.header-left{display:flex;align-items:center;gap:22px}
+.logo{
+    width:92px;height:42px;background-color:var(--paper);border-radius:8px;
+    display:flex;justify-content:center;align-items:center;
+    box-shadow:0 4px 6px rgba(0,0,0,.2);overflow:hidden;padding:3px;
+}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.site-name{
+    font-family:var(--font-title);font-size:22px;color:#fff;font-weight:bold;
+    letter-spacing:3px;text-shadow:0 2px 4px rgba(0,0,0,.45);
+}
+.site-sub{font-size:12px;color:rgba(255,255,255,.75);letter-spacing:2px;margin-top:2px}
+.nav-group{display:flex;gap:10px;flex-wrap:wrap}
+.nav-button{
+    position:relative;
+    padding:9px 18px;background-color:var(--primary);color:#fff;
+    border:1px solid rgba(255,255,255,.18);border-radius:20px;cursor:pointer;
+    font-size:15px;font-family:var(--font-title);letter-spacing:1px;
+    transition:transform .35s cubic-bezier(.22,.61,.36,1),background-color .3s ease,
+        color .3s ease,box-shadow .3s ease,border-color .3s ease;
+    box-shadow:0 4px 10px rgba(0,0,0,.22);
+}
+.nav-button:hover{
+    transform:translateY(-2px) scale(1.04);background-color:var(--gold);color:#3a2a06;
+    border-color:rgba(242,198,109,.8);
+    box-shadow:0 10px 20px rgba(0,0,0,.32),0 2px 6px rgba(200,146,42,.35);
+}
+.nav-button:active{transform:translateY(0) scale(.97)}
+.nav-button.active{
+    background-color:var(--paper);color:var(--primary);border-color:var(--gold);
+    box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 0 0 1px rgba(200,146,42,.25);
+}
+.nav-button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.hero{
+    min-height:calc(100vh - 64px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:60px 20px 40px;position:relative;text-align:center;
+}
+.hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center,rgba(10,30,22,.25) 0%,rgba(6,20,14,.78) 100%);
+    pointer-events:none;
+}
+.hero>*{position:relative;z-index:2}
+.kicker{
+    font-family:var(--font-title);font-size:15px;letter-spacing:8px;color:var(--gold);
+    border:1px solid rgba(200,146,42,.55);padding:6px 20px;border-radius:2px;margin-bottom:26px;
+}
+.gsap-line{
+    font-family:var(--font-title);font-size:clamp(34px,6vw,68px);font-weight:bold;
+    letter-spacing:6px;line-height:1.25;display:flex;justify-content:center;flex-wrap:wrap;
+    text-shadow:0 4px 18px rgba(0,0,0,.6);
+}
+.gsap-char{display:inline-block;transform-origin:50% 50%}
+.subtitle{
+    font-family:var(--font-title);font-size:clamp(18px,2.4vw,28px);color:rgba(255,255,255,.92);
+    letter-spacing:4px;margin:18px 0 6px;font-weight:normal;
+}
+.rule{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto}
+.lede{
+    max-width:820px;font-size:18px;line-height:2.1;color:rgba(255,255,255,.9);
+    text-align:justify;margin-bottom:14px;
+}
+.byline{font-size:14px;color:rgba(255,255,255,.62);letter-spacing:2px;margin-top:10px}
+.scroll-hint{
+    margin-top:46px;font-size:13px;letter-spacing:3px;color:rgba(255,255,255,.7);
+    animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+.stat-strip{
+    background:linear-gradient(135deg,rgba(31,77,56,.96),rgba(20,52,38,.96));
+    border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);
+    padding:34px 20px;
+}
+.stat-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.stat-box{text-align:center;padding:0 10px;border-right:1px solid rgba(255,255,255,.14)}
+.stat-box:last-child{border-right:none}
+.stat-num{font-family:var(--font-title);font-size:40px;color:var(--gold);font-weight:bold;line-height:1.1}
+.stat-num small{font-size:18px;margin-left:2px}
+.stat-label{font-size:15px;color:rgba(255,255,255,.88);margin-top:8px;letter-spacing:1px}
+.stat-note{font-size:12px;color:rgba(255,255,255,.55);margin-top:4px}
+
+.section{padding:70px 20px}
+.section-head{text-align:center;max-width:900px;margin:0 auto 44px}
+.section-tag{font-size:14px;letter-spacing:6px;color:var(--gold)}
+.section-title{font-family:var(--font-title);font-size:38px;letter-spacing:4px;margin:12px 0 14px;font-weight:bold;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.55),0 4px 16px rgba(0,0,0,.35),0 0 3px rgba(0,0,0,.45)}
+.section-desc{font-size:16px;line-height:1.9;color:rgba(255,255,255,.82)}
+
+.chapters{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.chapters .chapter-card:nth-child(4){grid-column:2 / span 2}
+.chapters .chapter-card:nth-child(5){grid-column:4 / span 2}
+.chapter-card{
+    grid-column:span 2;
+    background:rgba(247,242,231,.96);border-radius:14px;overflow:hidden;color:var(--ink);
+    cursor:pointer;transition:transform .35s ease,box-shadow .35s ease;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;flex-direction:column;
+    border:1px solid rgba(255,255,255,.5);
+}
+.chapter-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.chapter-cover{height:180px;overflow:hidden;position:relative;background:var(--primary)}
+.chapter-cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.chapter-card:hover .chapter-cover img{transform:scale(1.09)}
+.chapter-no{
+    position:absolute;top:12px;left:12px;background:var(--gold);color:#3a2a06;
+    font-family:var(--font-title);font-weight:bold;font-size:13px;letter-spacing:2px;
+    padding:4px 12px;border-radius:2px;
+}
+.chapter-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column}
+.chapter-body h3{font-family:var(--font-title);font-size:22px;color:var(--primary);margin:0 0 10px;letter-spacing:1px}
+.chapter-body p{font-size:15px;line-height:1.8;color:#5a5a52;margin:0 0 16px;flex:1}
+.chapter-more{font-size:14px;color:var(--clay);letter-spacing:2px;font-family:var(--font-title)}
+.chapter-more::after{content:" →";transition:margin-left .3s}
+.chapter-card:hover .chapter-more::after{margin-left:6px}
+
+.editor-note{
+    max-width:900px;margin:0 auto;background:rgba(247,242,231,.95);color:var(--ink);
+    border-left:6px solid var(--gold);border-radius:0 14px 14px 0;padding:32px 36px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.editor-note h4{font-family:var(--font-title);color:var(--primary);font-size:20px;margin:0 0 14px;letter-spacing:2px}
+.editor-note p{font-size:16px;line-height:2;text-align:justify;margin:0 0 12px}
+.editor-note p:last-child{margin-bottom:0}
+
+.footer{
+    text-align:center;padding:34px 20px;background-image:url('image/ui/导航栏背景.png');
+    background-size:cover;color:rgba(255,255,255,.8);font-size:14px;letter-spacing:1px;
+    border-top:3px solid var(--gold);
+}
+.footer .links{margin-top:10px}
+.footer a{color:var(--gold);text-decoration:none;margin:0 12px}
+.footer a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+    .header{flex-direction:column;height:auto;padding:12px;gap:10px}
+    .header-left{justify-content:center;gap:14px}
+    .nav-group{gap:8px;justify-content:center}
+    .nav-button{padding:7px 13px;font-size:13.5px;letter-spacing:.5px}
+    .stat-box{border-right:none}
+    .stat-num{font-size:32px}
+    .lede{font-size:16px}
+    .section-title{font-size:28px;letter-spacing:2px}
+    .chapters{grid-template-columns:1fr}
+    .chapter-card{grid-column:auto !important}
+}
+
+@media (max-width:600px){
+    .header{padding:10px 12px;gap:8px}
+    .site-name{font-size:18px;letter-spacing:2px}
+    .site-sub{font-size:11px;letter-spacing:1px}
+    .nav-group{gap:7px}
+    .nav-button{padding:6px 11px;font-size:12.5px;letter-spacing:.3px}
+    .hero{padding:40px 16px 30px}
+    .kicker{letter-spacing:4px;padding:6px 14px;font-size:13px}
+    .subtitle{letter-spacing:2px}
+    .lede{font-size:15px;line-height:1.9}
+    .section{padding:44px 16px}
+    .section-title{font-size:25px}
+    .section-desc{font-size:15px}
+    .stat-strip{padding:26px 16px}
+    .stat-inner{gap:16px}
+    .editor-note{padding:20px 18px}
+    .editor-note h4{font-size:18px}
+    .editor-note p{font-size:15px}
+    .chapter-body{padding:16px 16px 18px}
+    .chapter-body h3{font-size:19px}
+    .chapters{gap:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <div class="logo"><img src="image/ui/logo.png" alt="栏目标识"></div>
+        <div>
+            <div class="site-name">一碟小菜 百年风味</div>
+            <div class="site-sub">重庆涪陵榨菜的守正创新之路 · 融合新闻作品</div>
+        </div>
+    </div>
+    <div class="nav-group">
+        <button class="nav-button active" onclick="go('index.html')">风味</button>
+        <button class="nav-button" onclick="go('deep.html')">守正</button>
+        <button class="nav-button" onclick="go('data.html')">数说</button>
+        <button class="nav-button" onclick="go('brief.html')">快讯</button>
+        <button class="nav-button" onclick="go('media.html')">影像</button>
+        <button class="nav-button" onclick="go('community.html')">众谈</button>
+    </div>
+</div>
+
+<div class="hero">
+    <div class="kicker">深度  数据  影像  互动</div>
+    <div class="gsap-line" id="hero-title">一碟小菜 百年风味</div>
+    <div class="subtitle">—— 重庆涪陵榨菜的守正创新之路</div>
+    <div class="rule"></div>
+
+<p class="lede">
+        &nbsp;&nbsp;&nbsp;&nbsp;1898年，涪陵洗墨溪商人邱寿安把丰收积压的青菜头剥皮去筋、穿串风干、加盐腌制，再用木箱榨去卤水，一碟“鲜、香、嫩、脆”的榨菜就此诞生。这门手艺扎根长江与乌江交汇处的紫色土壤，至今已走过一百二十余年。
+    </p>
+    <p class="lede">
+        &nbsp;&nbsp;&nbsp;&nbsp;如今，涪陵榨菜已长成165亿元全产业链的县域支柱产业，销往全球80多个国家和地区，“Zhacai”被写入世界贸易通用定义。从坛子到产线，从手艺到算法，我们想追问：一门百年老味道，如何守住本味，又把自己重新发明一次？
+    </p>
+    <div class="byline">本报记者 联合报道&nbsp;&nbsp;|&nbsp;&nbsp;首发 2026年12月&nbsp;&nbsp;|&nbsp;&nbsp;共5篇深度报道 · 1组数据新闻 · 2则短消息 · 1组影像</div>
+    <div class="scroll-hint">▼ 向下滚动，进入报道</div>
+</div>
+
+<div class="stat-strip">
+    <div class="stat-inner">
+        <div class="stat-box">
+            <div class="stat-num">1898<small>年</small></div>
+            <div class="stat-label">榨菜创制于清光绪二十四年</div>
+            <div class="stat-note">2008年入选国家级非遗</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">74.19<small>万亩</small></div>
+            <div class="stat-label">2025年青菜头种植面积</div>
+            <div class="stat-note">总产量191万吨</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">165<small>亿元</small></div>
+            <div class="stat-label">2025年全产业链产值</div>
+            <div class="stat-note">规模·产量·产值均居全国首位</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">379.24<small>亿元</small></div>
+            <div class="stat-label">“涪陵榨菜”品牌价值</div>
+            <div class="stat-note">全国蔬菜类区域公用品牌首位</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num">80<small>+</small></div>
+            <div class="stat-label">出口国家和地区</div>
+            <div class="stat-note">世界三大名腌菜之一</div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-head">
+        <div class="section-tag">EDITOR'S NOTE</div>
+        <div class="section-title">编者说</div>
+    </div>
+    <div class="editor-note">
+        <h4>为什么是一碟榨菜</h4>
+        <p>榨菜是中国最“隐形”的食物之一。它便宜、常见、从不曾登上宴席的正席，却几乎出现在每一个中国人需要“下饭”的时刻。也正因为它太寻常，很少有人追问：一碟咸菜凭什么走过一百二十八年，凭什么在调味品行业进入存量竞争的2025年仍然逆势增长，又凭什么在2026年拿到属于自己的国际标准。</p>
+        <p>本组报道以“守正”与“创新”为双主线，从历史、种业、智造、非遗传承、消费破圈五个维度切入，辅以一组数据新闻、两则短消息和影像记录，并在留言区开放话题讨论。我们想呈现的，不只是一份产业成绩单，更是一种中国传统特产在现代化进程中“既不丢掉自己、也不停在原地”的路径样本。</p>
+    </div>
+</div>
+
+<div class="section" style="padding-top:10px">
+    <div class="section-head">
+        <div class="section-tag">CHAPTERS</div>
+        <div class="section-title">报道目录</div>
+        <div class="section-desc">五个板块，一条完整的叙事链：从百年前的那只陶坛，到今天屏幕上的产业大脑。</div>
+    </div>
+    <div class="chapters">
+        <div class="chapter-card" onclick="go('deep.html')">
+            <div class="chapter-cover"><img src="image/ui/背景图片3.png" alt="深度报道封面"><span class="chapter-no">第一部分</span></div>
+            <div class="chapter-body">
+                <h3>守正</h3>
+                <p>《从江风菜龙到国际标准：一碟涪陵榨菜的百年标准化之路》《田垄育良种 坛口出好菜》《从江岸到世界：当涪陵榨菜有了世界通用名》《坛子与产线之间》《镜头架起江上新商路：电商直播视角下涪陵榨菜传播渠道创新》——从种植、生产、销售、出海到消费破圈的完整链条。</p>
+                <span class="chapter-more">进入阅读</span>
+            </div>
+        </div>
+        <div class="chapter-card" onclick="go('data.html')">
+            <div class="chapter-cover"><img src="image/ui/背景图片5.png" alt="数据新闻封面"><span class="chapter-no">第二部分</span></div>
+            <div class="chapter-body">
+                <h3>数说</h3>
+                <p>产值曲线、产业链带动结构、出口版图、亩均产值构成、百年时间轴——用可交互图表读懂165亿元背后的产业逻辑。</p>
+                <span class="chapter-more">查看图表</span>
+            </div>
+        </div>
+        <div class="chapter-card" onclick="go('brief.html')">
+            <div class="chapter-cover"><img src="image/ui/背景图片2.png" alt="短消息封面"><span class="chapter-no">第三部分</span></div>
+            <div class="chapter-body">
+                <h3>快讯</h3>
+                <p>全球首项《榨菜国际标准》落地涪陵；乌江涪陵榨菜绿色智能化生产基地建设冲刺。用最短的篇幅传递最新的事实。</p>
+                <span class="chapter-more">阅读快讯</span>
+            </div>
+        </div>
+        <div class="chapter-card" onclick="go('media.html')">
+            <div class="chapter-cover"><img src="image/ui/背景图片6.png" alt="影像中心封面"><span class="chapter-no">第四部分</span></div>
+            <div class="chapter-body">
+                <h3>影像</h3>
+                <p>田间砍收、穿串上架、老坛发酵、智能产线——图片集配合新闻短视频，还原一碟榨菜的视觉现场。</p>
+                <span class="chapter-more">进入影像</span>
+            </div>
+        </div>
+        <div class="chapter-card" onclick="go('community.html')">
+            <div class="chapter-cover"><img src="image/ui/背景图片7.png" alt="留言区封面"><span class="chapter-no">第五部分</span></div>
+            <div class="chapter-body">
+                <h3>众谈</h3>
+                <p>你和涪陵榨菜之间，有过什么故事？是宿舍里的一碗泡面，还是行李箱夹层里的那一包？欢迎留下你的印象与记忆。</p>
+                <span class="chapter-more">参与讨论</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>&copy; 2026《一碟小菜，百年风味》融合新闻作品</p>
+    <div class="links">
+        <a href="index.html">风味</a>|<a href="deep.html">守正</a>|<a href="data.html">数说</a>|<a href="brief.html">快讯</a>|<a href="media.html">影像</a>|<a href="community.html">众谈</a>
+    </div>
+    <p style="margin-top:10px;font-size:12px;color:rgba(255,255,255,.55)">数据来源：重庆市涪陵区人民政府、重庆日报、华龙网、央视新闻等公开报道，详见数据新闻页来源说明</p>
+</div>
+
+<script>
+function go(url){ window.location.href = url; }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const t = document.getElementById('hero-title');
+    if (t && typeof gsap !== 'undefined') {
+        const text = t.innerText;
+        t.innerHTML = '';
+        text.split('').forEach(ch => {
+            const s = document.createElement('span');
+            s.innerText = ch === ' ' ? '\u00A0' : ch;
+            s.className = 'gsap-char';
+            t.appendChild(s);
+        });
+        gsap.from('.gsap-char', {
+            duration: 1.1, y: 90, rotationX: -90, opacity: 0,
+            stagger: 0.07, ease: 'back.out(1.7)', transformOrigin: '50% 50%'
+        });
+        gsap.from('.kicker,.subtitle,.rule,.lede,.byline,.scroll-hint',
+            { opacity: 0, y: 24, duration: .9, stagger: .18, delay: .6 });
+    }
+    const nums = document.querySelectorAll('.stat-num');
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el = e.target, small = el.querySelector('small');
+            const suffix = small ? small.outerHTML : '';
+            const raw = el.childNodes[0] ? el.childNodes[0].nodeValue.trim() : '0';
+            const target = parseFloat(raw), dec = (raw.split('.')[1] || '').length;
+            let cur = 0, step = 0;
+            const total = 40;
+            const timer = setInterval(() => {
+                step++;
+                cur = target * (1 - Math.pow(1 - step / total, 3));
+                el.innerHTML = (step >= total ? raw : cur.toFixed(dec)) + suffix;
+                if (step >= total) clearInterval(timer);
+            }, 26);
+            io.unobserve(el);
+        });
+    }, { threshold: .4 });
+    nums.forEach(n => io.observe(n));
+});
+</script>
+</body>
+</html>

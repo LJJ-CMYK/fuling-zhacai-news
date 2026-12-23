@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影像中心 · 一碟小菜，百年风味——重庆涪陵榨菜的守正创新之路</title>
+<link rel="stylesheet" href="assets/common.css?v=20261223h">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<style>
+    .sec-title{max-width:1100px;margin:10px auto 18px;padding:14px 22px;display:flex;align-items:center;gap:14px;background:rgba(247,242,231,.13);border:1px solid rgba(255,255,255,.26);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .sec-title h2{font-family:var(--font-title);font-size:20px;letter-spacing:3px;margin:0;color:var(--gold);font-weight:bold;display:flex;align-items:center}
+    .sec-title h2::after{content:'';width:1px;height:18px;background:rgba(255,255,255,.4);margin-left:14px}
+    .sec-title span{font-size:14px;color:rgba(255,255,255,.88);letter-spacing:1px}
+    .video-zone{max-width:1100px;margin:0 auto 46px;padding:0 20px}
+    .player{
+        position:relative;border-radius:16px;overflow:hidden;box-shadow:0 16px 46px rgba(0,0,0,.5);
+        background:#0d1f16;aspect-ratio:16/9;
+    }
+    .player video{width:100%;height:100%;display:block;object-fit:cover}
+    .v-fallback{position:absolute;inset:0;display:none;background:#0d1f16;overflow:hidden}
+    .v-fallback.on{display:block}
+    .v-fallback .frame{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 9s ease-in-out infinite alternate}
+    @keyframes kb{from{transform:scale(1)}to{transform:scale(1.16)}}
+    .v-cap{
+        position:absolute;left:0;right:0;bottom:0;padding:16px 22px;
+        background:linear-gradient(transparent,rgba(8,20,14,.85));font-size:15px;letter-spacing:1px;color:#fff;
+        font-family:var(--font-title);
+    }
+    .video-grid{max-width:1100px;margin:0 auto 30px;padding:0 20px;
+        display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .video-grid .player{aspect-ratio:16/9}
+    .v-cap.sub{font-size:13.5px;line-height:1.6;padding:12px 16px}
+    .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+        background:rgba(13,31,22,.62);color:rgba(255,255,255,.88);
+        font-family:var(--font-title);letter-spacing:2px;font-size:15px;text-align:center;padding:0 20px}
+    @media (max-width:640px){.video-grid{grid-template-columns:1fr}}
+    .tl-wrap{max-width:1100px;margin:0 auto 40px;padding:0 20px;position:relative}
+    .tl-wrap::before{content:'';position:absolute;left:35px;top:6px;bottom:6px;width:2px;
+        background:linear-gradient(rgba(212,175,55,.55),rgba(212,175,55,.12))}
+    .tl-group{position:relative;padding:0 0 30px 46px}
+    .tl-group::before{content:'';position:absolute;left:8px;top:6px;width:16px;height:16px;border-radius:50%;
+        background:var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.18)}
+    .tl-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .tl-head h3{font-family:var(--font-title);font-size:20px;color:#fff;letter-spacing:2px;margin:0}
+    .tl-head span{font-size:13px;color:var(--gold);letter-spacing:1px}
+    .tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tl-grid.g-2,.tl-grid.g-4{grid-template-columns:repeat(2,1fr)}
+    .tl-card{border-radius:14px;overflow:hidden;cursor:zoom-in;background:rgba(13,31,22,.82);
+        border:1px solid rgba(247,242,231,.16);transition:.3s}
+    .tl-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+    .tc-img{aspect-ratio:4/3;overflow:hidden;background:#0d1f16}
+    .tc-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .tc-body{padding:12px 14px 14px}
+    .tc-title{font-family:var(--font-title);font-size:15px;color:#fff;letter-spacing:.5px;margin-bottom:6px}
+    .tc-text{font-size:13px;line-height:1.7;color:rgba(255,255,255,.8)}
+    @media (max-width:900px){.tl-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.tl-grid,.tl-grid.g-2,.tl-grid.g-4{grid-template-columns:1fr}
+        .tl-group{padding-left:34px}
+        .tl-wrap::before{left:28px}
+        .tl-group::before{left:2px;width:14px;height:14px}}
+
+@media (max-width:600px){
+    .sec-title{flex-wrap:wrap;gap:8px;padding:12px 16px}
+    .sec-title h2{font-size:17px;letter-spacing:2px}
+    .sec-title span{font-size:13px}
+    .video-zone,.video-grid,.tl-wrap{padding:0 16px}
+    .v-cap{font-size:13px;padding:12px 16px}
+}
+    .lightbox{
+        position:fixed;inset:0;background:rgba(6,14,10,.94);z-index:2000;display:none;
+        align-items:center;justify-content:center;flex-direction:column;padding:26px;
+    }
+    .lightbox.on{display:flex}
+    .lightbox img{max-width:88vw;max-height:74vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+    .lightbox .lb-cap{margin-top:16px;color:#fff;font-size:16px;font-family:var(--font-title);letter-spacing:1px;text-align:center;max-width:760px;line-height:1.8}
+    .lb-btn{
+        position:absolute;top:22px;right:26px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+        background:rgba(247,242,231,.15);color:#fff;font-size:22px;
+    }
+    .lb-nav{
+        position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:none;
+        background:rgba(247,242,231,.13);color:var(--gold);font-size:26px;cursor:pointer;
+    }
+    .lb-prev{left:20px}.lb-next{right:20px}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <div class="logo"><img src="image/ui/logo.png" alt="标志" onerror="this.style.display='none'"></div>
+        <div>
+            <div class="site-name">一碟小菜 百年风味</div>
+            <div class="site-sub">重庆涪陵榨菜融合新闻专题</div>
+        </div>
+    </div>
+    <nav class="nav-group">
+        <button class="nav-button" onclick="go('index.html')">风味</button>
+        <button class="nav-button" onclick="go('deep.html')">守正</button>
+        <button class="nav-button" onclick="go('data.html')">数说</button>
+        <button class="nav-button" onclick="go('brief.html')">快讯</button>
+        <button class="nav-button active" onclick="go('media.html')">影像</button>
+        <button class="nav-button" onclick="go('community.html')">众谈</button>
+    </nav>
+</header>
+
+<section class="page-banner">
+    <span class="kicker">影像</span>
+    <h1 class="page-title">镜头里的榨菜四季</h1>
+    <div class="rule"></div>
+    <p class="page-desc">现场短视频搭配二十帧现场图片，从产地、采访到非遗记忆，还原一碟榨菜的视觉现场。</p>
+</section>
+
+<div class="sec-title"><h2>新闻短视频</h2><span>现场影像 · 产地 / 采访 / 非遗记忆</span></div>
+<div class="video-zone">
+    <div class="player">
+        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831437912530&bvid=BV17KU2zvE18&cid=44682381866&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
+        <div class="v-fallback" id="vfb">
+            <div class="frame" style="background-image:url('image/gallery/二渡村2-封面.jpg')"></div>
+            <div class="v-cap">《二渡村 · 世界榨菜之乡》—— 云雾田园里的榨菜原产地。</div>
+        </div>
+    </div>
+</div>
+<div class="video-grid">
+    <div class="player">
+        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831454689429&bvid=BV1L3U2zwEYE&cid=44682382233&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
+        <div class="v-fallback">
+            <div class="frame" style="background-image:url('image/gallery/记忆博物馆-封面.jpg')"></div>
+            <div class="v-cap sub">《记忆博物馆 · 百年老坛的记忆》—— 老坛木桌与长凳之间，凝成盘中一口鲜脆。</div>
+        </div>
+    </div>
+    <div class="player">
+        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831437913984&bvid=BV17KU2zvEBN&cid=44682379969&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
+        <div class="v-fallback">
+            <div class="frame" style="background-image:url('image/gallery/白鹤梁·翻译器对话-封面.jpg')"></div>
+            <div class="v-cap sub">《白鹤梁 · 隔着翻译器的对话》—— 翻译器两端，聊起家宴上熟悉的那口榨菜。</div>
+        </div>
+    </div>
+    <div class="player">
+        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831454688693&bvid=BV1L3U2zwEdd&cid=44682382259&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
+        <div class="v-fallback">
+            <div class="frame" style="background-image:url('image/gallery/榨菜博物馆-封面.jpg')"></div>
+            <div class="v-cap sub">《榨菜博物馆 · 风物记忆》—— 浮雕墙之间，记下榨菜之乡的来路与一口鲜脆。</div>
+        </div>
+    </div>
+    <div class="player">
+        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=117831454691123&bvid=BV1L3U2zwEhY&cid=44682381618&p=1&high_quality=1&danmaku=0&autoplay=0" scrolling="no" border="0" frameborder="no" allow="fullscreen" style="width:100%;height:100%;border:0;display:block;"></iframe>
+        <div class="v-fallback">
+            <div class="frame" style="background-image:url('image/gallery/白鹤梁·水下博物馆-封面.jpg')"></div>
+            <div class="v-cap sub">《白鹤梁 · 水下博物馆外》—— 博物馆外墙题刻之下，绿叶衬出榨菜之乡的名号。</div>
+        </div>
+    </div>
+</div>
+<p style="max-width:1100px;margin:0 auto 46px;padding:0 20px;text-align:center;font-size:14px;color:rgba(255,255,255,.8);letter-spacing:1px">
+    拍摄/制作：校融合新闻小组 ｜ 画面为涪陵青菜头产地、白鹤梁采访与非遗记忆馆现场
+</p>
+
+<div class="sec-title"><h2>新闻图片集</h2><span>20 帧 · 点击放大</span></div>
+<div class="tl-wrap" id="plist"></div>
+
+<div class="lightbox" id="lightbox">
+    <button class="lb-btn" onclick="closeLB()">×</button>
+    <button class="lb-nav lb-prev" onclick="stepLB(-1)">‹</button>
+    <img id="lb-img" src="" alt="放大图">
+    <div class="lb-cap" id="lb-cap"></div>
+    <button class="lb-nav lb-next" onclick="stepLB(1)">›</button>
+</div>
+
+<footer class="footer">
+    <div>《一碟小菜，百年风味——重庆涪陵榨菜的守正创新之路》｜ 学生融合新闻作品</div>
+    <div class="links">
+        <a href="index.html">风味</a><a href="deep.html">守正</a><a href="data.html">数说</a>
+        <a href="brief.html">快讯</a><a href="media.html">影像</a><a href="community.html">众谈</a>
+    </div>
+    <div class="src-note">图片为课程实践现场拍摄，配文依据现场采访与公开报道撰写；短视频由上述现场素材合成。</div>
+</footer>
+
+<script>
+function go(url){ window.location.href = url; }
+
+const GROUPS = [
+  {name:'田园产地', sub:'青菜头生长的云雾田垄', items:[
+    ['gallery/产地·连片青菜头田垄.jpg','产地·连片青菜头田垄','连片菜垄，铺展到薄雾深处的山脚。'],
+    ['gallery/田间·青菜头近景.jpg','田间·青菜头近景','绿叶舒展，菜头在冬田里悄悄生长。'],
+    ['gallery/田间·菜田小路村舍.jpg','田间·菜田小路村舍','一条田埂小路，串起菜田与村舍。'],
+    ['gallery/田间·芥菜学名标牌.jpg','田间·芥菜学名标牌','坡地菜田里，立着芥菜学名的绿色标牌。'],
+    ['gallery/航拍·世界榨菜之乡菜田.jpg','航拍·世界榨菜之乡菜田','紫绿菜株拼出“世界榨菜之乡”，航拍共享农场。'],
+  ]},
+  {name:'村社调研', sub:'从村牌、科研到座谈走访', items:[
+    ['gallery/村牌·清廉润二渡.jpg','村牌·清廉润二渡','立体村牌“青菜乡·清廉润二渡”，记下移民帮扶项目。'],
+    ['gallery/科研·渝东南农科院石碑.jpg','科研·渝东南农科院石碑','石碑立于林间，这里是渝东南农科院。'],
+    ['gallery/村播·孵化工作室外墙.jpg','村播·孵化工作室外墙','青砖墙挂着村播孵化工作室与电商直播联盟牌子。'],
+    ['gallery/调研·村社座谈现场.jpg','调研·村社座谈现场','长桌两侧，一场关于产业与村情的座谈调研。'],
+  ]},
+  {name:'记忆作坊', sub:'老坛、铜像与百年手艺', items:[
+    ['gallery/记忆馆·外墙招牌.jpg','记忆馆·外墙招牌','外墙招牌，标出涪陵榨菜历史记忆馆。'],
+    ['gallery/作坊·老坛木桌长凳.jpg','作坊·老坛木桌长凳','老坛木桌长凳，陈列着百年作坊的旧时光。'],
+    ['gallery/铜像·穿串风脱水.jpg','铜像·穿串风脱水','铜像还原匠人穿串上架、风脱水的老手艺。'],
+    ['gallery/铜像·木桶整理菜坯.png','铜像·木桶整理菜坯','铜像俯身木桶，翻拌整理一坛坛菜坯。'],
+    ['gallery/铜像·传统压榨作坊.jpg','铜像·传统压榨作坊','铜像合力压杠，再现传统压榨的作坊场面。'],
+  ]},
+  {name:'江岸风物', sub:'薄雾江面与跨江长桥', items:[
+    ['gallery/江上·薄雾货船.jpg','江上·薄雾货船','货船穿行薄雾江面，榨菜顺江走向远方。'],
+    ['gallery/江岸·雾中跨江大桥.jpg','江岸·雾中跨江大桥','长桥卧波，江雾里是涪陵的江岸城郭。'],
+  ]},
+  {name:'白鹤梁', sub:'水下博物馆的题刻留痕', items:[
+    ['gallery/白鹤梁·灯光题字.jpg','白鹤梁·灯光题字','黑底灯光衬出“白鹤梁”书法题字。'],
+    ['gallery/白鹤梁·博物馆外墙馆名.jpg','白鹤梁·博物馆外墙馆名','外墙竖排金字，白鹤梁水下博物馆。'],
+    ['gallery/白鹤梁·水下江底题刻.jpg','白鹤梁·水下江底题刻','绿光下，江底题刻静静沉在水下博物馆。'],
+    ['gallery/白鹤梁·石刻浮雕题刻.jpg','白鹤梁·石刻浮雕题刻','石刻浮雕上，刻着“白鹤梁”题刻与江浪纹样。'],
+  ]},
+];
+
+const PHOTOS = [];
+GROUPS.forEach(g => g.items.forEach(p => { p._idx = PHOTOS.length; PHOTOS.push(p); }));
+
+document.getElementById('plist').innerHTML = GROUPS.map(g => `
+  <div class="tl-group">
+    <div class="tl-head"><h3>${g.name}</h3><span>${g.sub}</span></div>
+    <div class="tl-grid${g.items.length===4?' g-4':(g.items.length===2?' g-2':'')}">
+      ${g.items.map(p => `
+        <div class="tl-card" onclick="openLB(${p._idx})">
+          <div class="tc-img"><img src="image/${p[0]}" alt="${p[1]}" onerror="this.style.opacity=.2"></div>
+          <div class="tc-body">
+            <div class="tc-title">${p[1]}</div>
+            <div class="tc-text">${p[2]}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+let cur = 0;
+function openLB(i){
+  cur = i;
+  document.getElementById('lb-img').src = 'image/' + PHOTOS[i][0];
+  document.getElementById('lb-cap').innerHTML = '<b>' + PHOTOS[i][1] + '</b>｜' + PHOTOS[i][2];
+  document.getElementById('lightbox').classList.add('on');
+}
+function stepLB(d){
+  cur = (cur + d + PHOTOS.length) % PHOTOS.length;
+  document.getElementById('lb-img').src = 'image/' + PHOTOS[cur][0];
+  document.getElementById('lb-cap').innerHTML = '<b>' + PHOTOS[cur][1] + '</b>｜' + PHOTOS[cur][2];
+}
+function closeLB(){ document.getElementById('lightbox').classList.remove('on'); }
+document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if(!lb.classList.contains('on')) return;
+    if(e.key === 'Escape') closeLB();
+    if(e.key === 'ArrowLeft') stepLB(-1);
+    if(e.key === 'ArrowRight') stepLB(1);
+});
+
+/* 视频不可用时启用图片动效兜底播放器（三段视频通用） */
+function showFallback(video){
+    const card = video.closest('.player');
+    if(!card) return;
+    const fb = card.querySelector('.v-fallback');
+    if(fb) fb.classList.add('on');
+    video.style.display = 'none';
+}
+document.querySelectorAll('.player video').forEach(video => {
+    video.addEventListener('error', () => showFallback(video), true);
+    const src = video.querySelector('source');
+    if(src) src.addEventListener('error', () => showFallback(video));
+    setTimeout(() => { if(video.readyState === 0) showFallback(video); }, 2500);
+});
+
+window.addEventListener('load', () => {
+    if(window.gsap){
+        gsap.from('.page-title',{opacity:0,y:26,duration:.9});
+        gsap.from('.player',{opacity:0,y:30,duration:.8,delay:.2});
+    }
+});
+</script>
+</body>
+</html>
